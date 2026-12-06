@@ -1,5 +1,10 @@
 # pqgate
 
+[![CI](https://github.com/skayyyone/pqgate/actions/workflows/ci.yml/badge.svg)](https://github.com/skayyyone/pqgate/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/skayyyone/pqgate)](https://github.com/skayyyone/pqgate/releases/latest)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Go Reference](https://pkg.go.dev/badge/github.com/skayyyone/pqgate.svg)](https://pkg.go.dev/github.com/skayyyone/pqgate)
+
 **Find quantum-vulnerable cryptography in your code, and stop new uses from landing in CI.**
 
 pqgate is a single binary that inventories the cryptography in a repository and on live endpoints, writes a
@@ -69,13 +74,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: skayyyone/pqgate@v0
+      - uses: skayyyone/pqgate@v0.1.0
         with:
           policy: nist-ir-8547     # or cnsa-2.0, or both: nist-ir-8547,cnsa-2.0
           fail-on: high
 ```
 
-On pull requests the action scans the base commit too and fails only on findings that are new. It uploads
+Pin a release tag (`@v0.1.0`) or a commit SHA; Dependabot keeps it up to date. On pull requests the action scans the base commit too and fails only on findings that are new. It uploads
 SARIF to code scanning, keeps a single PR comment up to date, and writes `pqgate-cbom.json`. All inputs are
 in [action.yml](action.yml).
 

@@ -52,6 +52,6 @@ pqgate produces readiness evidence.
 1. Move the "Unreleased" changelog entries under the new version.
 2. Tag `vX.Y.Z` on `main` and push the tag. The release workflow builds with GoReleaser, signs
    `checksums.txt` with Sigstore, attaches SBOMs and publishes build provenance.
-3. Move the major tag (`v0`, later `v1`) so `skayyyone/pqgate@v0` users get the release.
+3. Update the version in the README's Action example. (A moving `v0` major tag can be added later so users can follow `@v0`.)
 
 Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
