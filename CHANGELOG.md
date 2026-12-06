@@ -8,6 +8,14 @@ All notable changes are documented here. The format follows
 
 ### Added
 
+- One-command installs: Homebrew (`brew install skayyyone/tap/pqgate`), Scoop, PyPI
+  (`pipx install pqgate`) and npm (`npx pqgate`), all repackaging the same signed release binaries.
+  Release automation also prepares the winget manifest.
+
+## [0.1.0] - 2026-12-06
+
+### Added
+
 - First release candidate (v0.1.0).
 - Source scanning for Python, JavaScript/TypeScript and C# with 104 detection rules, using real syntax
   trees with import, alias and constant resolution.
