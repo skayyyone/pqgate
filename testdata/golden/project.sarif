@@ -1,0 +1,2251 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "pqgate",
+          "version": "test",
+          "informationUri": "https://github.com/skayyyone/pqgate",
+          "rules": [
+            {
+              "id": "nist8547.tls-legacy-protocol",
+              "name": "Nist8547TlsLegacyProtocol",
+              "shortDescription": {
+                "text": "Legacy TLS/SSL protocol enabled"
+              },
+              "fullDescription": {
+                "text": "Legacy TLS/SSL protocol enabled (NIST SP 800-52 Rev. 2: Guidelines for TLS Implementations)"
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/sp/800/52/r2/final",
+              "help": {
+                "text": "Legacy TLS/SSL protocol enabled. Example: TLSv1.1 is enabled; TLS 1.0, TLS 1.1 and SSL are not approved. Require TLS 1.2 or later (TLS 1.3 for hybrid ML-KEM key exchange).\n\nSource: NIST SP 800-52 Rev. 2: Guidelines for TLS Implementations (https://csrc.nist.gov/pubs/sp/800/52/r2/final)\n\nFix: Allow only TLS 1.2 and 1.3; hybrid ML-KEM key exchange requires TLS 1.3.",
+                "markdown": "**Legacy TLS/SSL protocol enabled**\n\nExample: TLSv1.1 is enabled; TLS 1.0, TLS 1.1 and SSL are not approved. Require TLS 1.2 or later (TLS 1.3 for hybrid ML-KEM key exchange).\n\nSource: [NIST SP 800-52 Rev. 2: Guidelines for TLS Implementations](https://csrc.nist.gov/pubs/sp/800/52/r2/final)\n\n**Fix:** Allow only TLS 1.2 and 1.3; hybrid ML-KEM key exchange requires TLS 1.3."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "precision": "high",
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "nist-ir-8547"
+                ]
+              }
+            },
+            {
+              "id": "nist8547.classically-broken",
+              "name": "Nist8547ClassicallyBroken",
+              "shortDescription": {
+                "text": "Classically broken algorithm"
+              },
+              "fullDescription": {
+                "text": "Classically broken algorithm (NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths)"
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
+              "help": {
+                "text": "Classically broken algorithm. Example: DSA-1024 is already unsafe against classical attacks and is disallowed today, independent of quantum computing.\n\nSource: NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths (https://csrc.nist.gov/pubs/sp/800/131/a/r2/final)\n\nFix: Use AES-256-GCM (or ChaCha20-Poly1305) instead of DES, 3DES, RC4, Blowfish or ECB mode, and at least 3072-bit RSA/DH or P-256 where classical algorithms must remain.",
+                "markdown": "**Classically broken algorithm**\n\nExample: DSA-1024 is already unsafe against classical attacks and is disallowed today, independent of quantum computing.\n\nSource: [NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths](https://csrc.nist.gov/pubs/sp/800/131/a/r2/final)\n\n**Fix:** Use AES-256-GCM (or ChaCha20-Poly1305) instead of DES, 3DES, RC4, Blowfish or ECB mode, and at least 3072-bit RSA/DH or P-256 where classical algorithms must remain."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "precision": "high",
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "nist-ir-8547"
+                ]
+              }
+            },
+            {
+              "id": "nist8547.qv-key-establishment",
+              "name": "Nist8547QvKeyEstablishment",
+              "shortDescription": {
+                "text": "Quantum-vulnerable key establishment"
+              },
+              "fullDescription": {
+                "text": "Quantum-vulnerable key establishment (NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final))"
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/ir/8547/final",
+              "help": {
+                "text": "Quantum-vulnerable key establishment. Example: ECDH key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768.\n\nSource: NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final) (https://csrc.nist.gov/pubs/ir/8547/final)\n\nFix: Replace RSA/ECDH/DH key establishment with ML-KEM (FIPS 203). For TLS, enable the hybrid group X25519MLKEM768 (or SecP384r1MLKEM1024 for CNSA 2.0) so classical security is kept during the transition.",
+                "markdown": "**Quantum-vulnerable key establishment**\n\nExample: ECDH key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768.\n\nSource: [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final)\n\n**Fix:** Replace RSA/ECDH/DH key establishment with ML-KEM (FIPS 203). For TLS, enable the hybrid group X25519MLKEM768 (or SecP384r1MLKEM1024 for CNSA 2.0) so classical security is kept during the transition."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "precision": "high",
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "nist-ir-8547"
+                ]
+              }
+            },
+            {
+              "id": "nist8547.qv-signature",
+              "name": "Nist8547QvSignature",
+              "shortDescription": {
+                "text": "Quantum-vulnerable signature"
+              },
+              "fullDescription": {
+                "text": "Quantum-vulnerable signature (NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final))"
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/ir/8547/final",
+              "help": {
+                "text": "Quantum-vulnerable signature. Example: ECDSA-P-256 signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).\n\nSource: NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final) (https://csrc.nist.gov/pubs/ir/8547/final)\n\nFix: Inventory where these signatures are verified, then move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Long-lived roots and firmware signing should move first; LMS/XMSS suit firmware.",
+                "markdown": "**Quantum-vulnerable signature**\n\nExample: ECDSA-P-256 signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).\n\nSource: [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final)\n\n**Fix:** Inventory where these signatures are verified, then move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Long-lived roots and firmware signing should move first; LMS/XMSS suit firmware."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "precision": "high",
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "nist-ir-8547"
+                ]
+              }
+            },
+            {
+              "id": "nist8547.collision-broken-hash",
+              "name": "Nist8547CollisionBrokenHash",
+              "shortDescription": {
+                "text": "Collision-broken hash function"
+              },
+              "fullDescription": {
+                "text": "Collision-broken hash function (NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths)"
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
+              "help": {
+                "text": "Collision-broken hash function. Example: MD5 is collision-broken. Do not use it for signatures, certificates or integrity checks; use SHA-256 or stronger (SHA-384 for CNSA 2.0).\n\nSource: NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths (https://csrc.nist.gov/pubs/sp/800/131/a/r2/final)\n\nFix: Use SHA-256 or stronger (SHA-384 for CNSA 2.0). If the hash is not security-relevant (cache keys, ETags), mark it so (Python: usedforsecurity=False) or suppress with a reason.",
+                "markdown": "**Collision-broken hash function**\n\nExample: MD5 is collision-broken. Do not use it for signatures, certificates or integrity checks; use SHA-256 or stronger (SHA-384 for CNSA 2.0).\n\nSource: [NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths](https://csrc.nist.gov/pubs/sp/800/131/a/r2/final)\n\n**Fix:** Use SHA-256 or stronger (SHA-384 for CNSA 2.0). If the hash is not security-relevant (cache keys, ETags), mark it so (Python: usedforsecurity=False) or suppress with a reason."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "precision": "high",
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "nist-ir-8547"
+                ]
+              }
+            },
+            {
+              "id": "nist8547.qv-unspecified",
+              "name": "Nist8547QvUnspecified",
+              "shortDescription": {
+                "text": "Quantum-vulnerable public-key algorithm"
+              },
+              "fullDescription": {
+                "text": "Quantum-vulnerable public-key algorithm (NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final))"
+              },
+              "helpUri": "https://csrc.nist.gov/pubs/ir/8547/final",
+              "help": {
+                "text": "Quantum-vulnerable public-key algorithm. Example: EC-P-384 is quantum-vulnerable public-key cryptography: deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (key establishment) or ML-DSA (signatures).\n\nSource: NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final) (https://csrc.nist.gov/pubs/ir/8547/final)\n\nFix: Use ML-KEM for key establishment and ML-DSA for signatures. Hybrid modes keep classical security during the transition.",
+                "markdown": "**Quantum-vulnerable public-key algorithm**\n\nExample: EC-P-384 is quantum-vulnerable public-key cryptography: deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (key establishment) or ML-DSA (signatures).\n\nSource: [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final)\n\n**Fix:** Use ML-KEM for key establishment and ML-DSA for signatures. Hybrid modes keep classical security during the transition."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "precision": "high",
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "nist-ir-8547"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Certificate \"CN=pqgate.example\": EC P-256 key, signed with ECDSA with SHA-256, expires 2036-12-03 (ECDSA-P-256). ECDSA-P-256 signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "certs/server.crt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "a9cf31a0a804b64124b3c8df2fcda9bb"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "ECDSA-P-256",
+            "confidence": 1,
+            "context": "production",
+            "detectionRule": "material.certificate",
+            "pqgateId": "PQG-A9CF31A0",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "RSA-2048 public key (PEM SPKI) (RSA-2048). RSA-2048 signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "certs/signing.pub.pem",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "6d7aab061de3a4faa9223d99400913e5"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA-2048",
+            "confidence": 1,
+            "context": "production",
+            "detectionRule": "material.public-key",
+            "pqgateId": "PQG-6D7AAB06",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.tls-legacy-protocol",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Legacy protocol TLSv1.1 enabled (TLSv1.1). TLSv1.1 is enabled; TLS 1.0, TLS 1.1 and SSL are not approved. Require TLS 1.2 or later (TLS 1.3 for hybrid ML-KEM key exchange)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/nginx.conf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "snippet": {
+                    "text": "ssl_protocols TLSv1.1 TLSv1.2 TLSv1.3;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "6f05ef1f32b3596b8808894d0b9c013c"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "TLSv1.1",
+            "confidence": 1,
+            "context": "production",
+            "detectionRule": "config.tls.legacy-protocol",
+            "pqgateId": "PQG-6F05EF1F",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-key-establishment",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "TLS key-exchange group secp384r1 enabled in configuration (fallback next to X25519MLKEM768) (ECDH-P-384). ECDH-P-384 key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/nginx.conf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "snippet": {
+                    "text": "ssl_ecdh_curve X25519MLKEM768:X25519:secp384r1;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "2cad212d3853691c70ce29a60792796c"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "ECDH-P-384",
+            "confidence": 1,
+            "context": "production",
+            "detectionRule": "config.nginx.groups",
+            "pqgateId": "PQG-2CAD212D",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-key-establishment",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "TLS key-exchange group X25519 enabled in configuration (fallback next to X25519MLKEM768) (X25519). X25519 key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/nginx.conf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "snippet": {
+                    "text": "ssl_ecdh_curve X25519MLKEM768:X25519:secp384r1;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "26f4f63062e6b02018c022a004c47475"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "X25519",
+            "confidence": 1,
+            "context": "production",
+            "detectionRule": "config.nginx.groups",
+            "pqgateId": "PQG-26F4F630",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "RSA key creation (RSA-2048). RSA-2048 signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 23,
+                  "snippet": {
+                    "text": "using var a = RSA.Create(2048); // note: RSA-2048"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "caa97d72aaeed7a52a20460348069fa2"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA-2048",
+            "confidence": 0.97,
+            "context": "production",
+            "detectionRule": "cs.dotnet.rsa.create",
+            "pqgateId": "PQG-CAA97D72",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "RSA key creation (RSA-4096). RSA-4096 signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 23,
+                  "snippet": {
+                    "text": "using var b = RSA.Create(Bits); // note: RSA-4096"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "bde19ebeb58194aa791af2063c123c87"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA-4096",
+            "confidence": 0.97,
+            "context": "production",
+            "detectionRule": "cs.dotnet.rsa.create",
+            "pqgateId": "PQG-BDE19EBE",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA key creation (ECDSA-P-384). ECDSA-P-384 signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 23,
+                  "snippet": {
+                    "text": "using var c = ECDsa.Create(ECCurve.NamedCurves.nistP384); // note: ECDSA-P-384"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "884de0f929d66952a661ad900b7ff611"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "ECDSA-P-384",
+            "confidence": 0.97,
+            "context": "production",
+            "detectionRule": "cs.dotnet.ecdsa.create",
+            "pqgateId": "PQG-884DE0F9",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-key-establishment",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "ECDH key creation (combined with ML-KEM-768 in a hybrid key exchange) (ECDH-P-256). ECDH-P-256 key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 23,
+                  "snippet": {
+                    "text": "using var d = ECDiffieHellman.Create(ECCurve.NamedCurves.nistP256); // note: ECDH-P-256"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "b535d05a8d620260ea5c0a9543a7bce2"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "ECDH-P-256",
+            "confidence": 0.97,
+            "context": "production",
+            "detectionRule": "cs.dotnet.ecdh.create",
+            "pqgateId": "PQG-B535D05A",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.classically-broken",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "DSA key creation (DSA-1024). DSA-1024 is already unsafe against classical attacks and is disallowed today, independent of quantum computing."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 23,
+                  "snippet": {
+                    "text": "using var e = DSA.Create(1024); // note: DSA-1024"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "1ec161da25cd34a855c5d94d8e7cd2da"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "DSA-1024",
+            "confidence": 0.97,
+            "context": "production",
+            "detectionRule": "cs.dotnet.dsa.create",
+            "pqgateId": "PQG-1EC161DA",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.classically-broken",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "RSA key creation (RSA-1024). RSA-1024 is already unsafe against classical attacks and is disallowed today, independent of quantum computing."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 23,
+                  "snippet": {
+                    "text": "using var f = new RSACryptoServiceProvider(1024); // note: RSA-1024"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "2b061ed9abce2a24a6c202d0695062a2"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA-1024",
+            "confidence": 0.97,
+            "context": "production",
+            "detectionRule": "cs.dotnet.rsa.create",
+            "pqgateId": "PQG-2B061ED9",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "RSA padding mode (RSA). RSA signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 36,
+                  "snippet": {
+                    "text": "var ct = rsa.Encrypt(data, RSAEncryptionPadding.Pkcs1); // note: RSA"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "6f71ca9c03816f982b081d9ee2459e6f"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA",
+            "confidence": 0.85,
+            "context": "production",
+            "detectionRule": "cs.dotnet.rsa.padding",
+            "pqgateId": "PQG-6F71CA9C",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "RSA padding mode (RSA). RSA signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 37,
+                  "snippet": {
+                    "text": "var ct2 = rsa.Encrypt(data, RSAEncryptionPadding.OaepSHA256); // note: RSA"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "c3ed765ddfe6631be641fa314de8b627"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA",
+            "confidence": 0.85,
+            "context": "production",
+            "detectionRule": "cs.dotnet.rsa.padding",
+            "pqgateId": "PQG-C3ED765D",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.collision-broken-hash",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Hash function (MD5). MD5 is collision-broken. Do not use it for signatures, certificates or integrity checks; use SHA-256 or stronger (SHA-384 for CNSA 2.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 18,
+                  "snippet": {
+                    "text": "var h2 = MD5.HashData(data); // note: MD5"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "a5e5c1f32ab0c2f9592cd645ab4dc4a8"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "MD5",
+            "confidence": 0.97,
+            "context": "production",
+            "detectionRule": "cs.dotnet.hash",
+            "pqgateId": "PQG-A5E5C1F3",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.collision-broken-hash",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Hash function (SHA-1). SHA-1 is collision-broken. Do not use it for signatures, certificates or integrity checks; use SHA-256 or stronger (SHA-384 for CNSA 2.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "using var h3 = SHA1.Create(); // note: SHA-1"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "a92a6485c16ef88bddbbf923db028d94"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "SHA-1",
+            "confidence": 0.97,
+            "context": "production",
+            "detectionRule": "cs.dotnet.hash",
+            "pqgateId": "PQG-A92A6485",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.classically-broken",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Block cipher in ECB mode (leaks plaintext patterns) (AES-ECB). AES-ECB is already unsafe against classical attacks and is disallowed today, independent of quantum computing."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 20,
+                  "snippet": {
+                    "text": "aes.Mode = CipherMode.ECB; // note: AES-ECB"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "62579b2afd7e701aa24e2b3fb0344497"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "AES-ECB",
+            "confidence": 0.8,
+            "context": "production",
+            "detectionRule": "cs.dotnet.ciphermode.ecb",
+            "pqgateId": "PQG-62579B2A",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.classically-broken",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Symmetric cipher (3DES). 3DES is already unsafe against classical attacks and is disallowed today, independent of quantum computing."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 25,
+                  "snippet": {
+                    "text": "using var des = TripleDES.Create(); // note: 3DES"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "f76b22d12b75eb8ad6849cd712b7ef95"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "3DES",
+            "confidence": 0.97,
+            "context": "production",
+            "detectionRule": "cs.dotnet.symmetric.create",
+            "pqgateId": "PQG-F76B22D1",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Token signing/encryption algorithm (RSA). RSA signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 19,
+                  "snippet": {
+                    "text": "var alg = SecurityAlgorithms.RsaSha256; // note: RSA"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "1cc453a11c53949fa4efe02d576c6592"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA",
+            "confidence": 0.92,
+            "context": "production",
+            "detectionRule": "cs.identitymodel.algorithm",
+            "pqgateId": "PQG-1CC453A1",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Token signing/encryption algorithm (ECDSA). ECDSA signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "startColumn": 20,
+                  "snippet": {
+                    "text": "var alg2 = SecurityAlgorithms.EcdsaSha384; // note: ECDSA"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "8ea3cba27c68204a4c8789265095a03f"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": 0.92,
+            "context": "production",
+            "detectionRule": "cs.identitymodel.algorithm",
+            "pqgateId": "PQG-8EA3CBA2",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Algorithm chosen by name (BouncyCastle) (RSA). RSA signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 19,
+                  "snippet": {
+                    "text": "var gen = GeneratorUtilities.GetKeyPairGenerator(\"RSA\"); // note: RSA"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "ac9f51ae9ad1011a0936664b488379e0"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA",
+            "confidence": 0.92,
+            "context": "production",
+            "detectionRule": "cs.bc.utilities",
+            "pqgateId": "PQG-AC9F51AE",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Algorithm chosen by name (BouncyCastle) (ECDSA). ECDSA signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 19,
+                  "snippet": {
+                    "text": "var sig = SignerUtilities.GetSigner(\"SHA256withECDSA\"); // note: ECDSA"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "918291cccdb7198e79ee686bffe12582"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": 0.92,
+            "context": "production",
+            "detectionRule": "cs.bc.utilities",
+            "pqgateId": "PQG-918291CC",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.classically-broken",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Algorithm chosen by name (BouncyCastle) (AES-ECB). AES-ECB is already unsafe against classical attacks and is disallowed today, independent of quantum computing."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 19,
+                  "snippet": {
+                    "text": "var cip = CipherUtilities.GetCipher(\"AES/ECB/PKCS7Padding\"); // note: AES-ECB"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "cd023a32290db58a272f0d28f98dd156"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "AES-ECB",
+            "confidence": 0.92,
+            "context": "production",
+            "detectionRule": "cs.bc.utilities",
+            "pqgateId": "PQG-CD023A32",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "RSA key pair generation (RSA-2048). RSA-2048 signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "a = rsa.generate_private_key(public_exponent=65537, key_size=2048)  # note: RSA-2048"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "051afeb4d589d2f9a5020b432be453c9"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA-2048",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "py.cryptography.rsa.generate",
+            "pqgateId": "PQG-051AFEB4",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "RSA key pair generation (RSA-3072). RSA-3072 signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "b = rsa.generate_private_key(65537, KEY_BITS)  # note: RSA-3072"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "45a1e24b5845f91b9410c4436eed5310"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA-3072",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "py.cryptography.rsa.generate",
+            "pqgateId": "PQG-45A1E24B",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.classically-broken",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "RSA key pair generation (RSA-1024). RSA-1024 is already unsafe against classical attacks and is disallowed today, independent of quantum computing."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "c = rsa.generate_private_key(public_exponent=65537, key_size=1024)  # note: RSA-1024"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "67a8ebedc3889f0ba671cdcd46e2ea12"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA-1024",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "py.cryptography.rsa.generate",
+            "pqgateId": "PQG-67A8EBED",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-unspecified",
+          "ruleIndex": 5,
+          "level": "warning",
+          "message": {
+            "text": "Elliptic-curve key pair generation (EC-P-384). EC-P-384 is quantum-vulnerable public-key cryptography: deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (key establishment) or ML-DSA (signatures)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "d = ec.generate_private_key(ec.SECP384R1())  # note: EC-P-384"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "c5be1481b52ac7858c816bc0d1ce15c2"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "EC-P-384",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "py.cryptography.ec.generate",
+            "pqgateId": "PQG-C5BE1481",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-unspecified",
+          "ruleIndex": 5,
+          "level": "warning",
+          "message": {
+            "text": "Elliptic-curve key pair generation (EC-secp256k1). EC-secp256k1 is quantum-vulnerable public-key cryptography: deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (key establishment) or ML-DSA (signatures)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "e = ec.generate_private_key(curve=ec.SECP256K1())  # note: EC-secp256k1"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "daf6929f2c742c72fc0ed3919bcb18e0"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "EC-secp256k1",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "py.cryptography.ec.generate",
+            "pqgateId": "PQG-DAF6929F",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "DSA key pair generation (DSA-2048). DSA-2048 signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "f = dsa.generate_private_key(key_size=2048)  # note: DSA-2048"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "a5fac25ea29e3485fe65a697f9956d4c"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "DSA-2048",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "py.cryptography.dsa.generate",
+            "pqgateId": "PQG-A5FAC25E",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-key-establishment",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Finite-field Diffie-Hellman parameter generation (combined with ML-KEM-768 in a hybrid key exchange) (DH-2048). DH-2048 key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "g = dh.generate_parameters(generator=2, key_size=2048)  # note: DH-2048"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "5a394b820c0461cd54ba70ba46460ee4"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "DH-2048",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "py.cryptography.dh.generate",
+            "pqgateId": "PQG-5A394B82",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Ed25519 key generation (Ed25519). Ed25519 signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "h = ed25519.Ed25519PrivateKey.generate()  # note: Ed25519"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "d4c7f253fa49c5f90e2a9596b4b39b86"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "Ed25519",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "py.cryptography.ed25519",
+            "pqgateId": "PQG-D4C7F253",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-key-establishment",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "X25519 key generation (combined with ML-KEM-768 in a hybrid key exchange) (X25519). X25519 key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "i = x25519.X25519PrivateKey.generate()  # note: X25519"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "289929273c8241e0d5a43e0c89776910"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "X25519",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "py.cryptography.x25519",
+            "pqgateId": "PQG-28992927",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Ed448 key generation (Ed448). Ed448 signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "j = ed448.Ed448PrivateKey.generate()  # note: Ed448"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "93f72dfe9012935a067638786d94c347"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "Ed448",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "py.cryptography.ed448",
+            "pqgateId": "PQG-93F72DFE",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-key-establishment",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "X448 key generation (combined with ML-KEM-768 in a hybrid key exchange) (X448). X448 key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "k = x448.X448PrivateKey.generate()  # note: X448"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "bf6fb80296f502084ed34fc046480b12"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "X448",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "py.cryptography.x448",
+            "pqgateId": "PQG-BF6FB802",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "ECDSA signature (ECDSA). ECDSA signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 27,
+                  "snippet": {
+                    "text": "sig = priv.sign(data, ec.ECDSA(hashes.SHA256()))  # note: ECDSA, SHA-256"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "8553e468f4d7d141f7d0b803f5352bd1"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": 0.95,
+            "context": "production",
+            "detectionRule": "py.cryptography.ecdsa",
+            "pqgateId": "PQG-8553E468",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-key-establishment",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "ECDH key agreement (ECDH). ECDH key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 28,
+                  "snippet": {
+                    "text": "shared = priv.exchange(ec.ECDH(), peer)  # note: ECDH"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "ed6978a8cd9d09ab76485489a5562583"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "ECDH",
+            "confidence": 0.95,
+            "context": "production",
+            "detectionRule": "py.cryptography.ecdh",
+            "pqgateId": "PQG-ED6978A8",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-key-establishment",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "RSA encryption with OAEP padding (RSA). RSA key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 29,
+                  "snippet": {
+                    "text": "ct = peer.encrypt(data, padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None))  # note: RSA, SHA-256, SHA-256"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "5211e7d7232fc023f5d7748d1c3c29c8"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA",
+            "confidence": 0.9,
+            "context": "production",
+            "detectionRule": "py.cryptography.rsa.padding.oaep",
+            "pqgateId": "PQG-5211E7D7",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "RSA with PKCS#1 v1.5 padding (RSA). RSA signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 26,
+                  "snippet": {
+                    "text": "s2 = priv.sign(data, padding.PKCS1v15(), hashes.SHA1())  # note: RSA, SHA-1"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "4d8922a0cf34cd7beb94a65bf122259f"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA",
+            "confidence": 0.85,
+            "context": "production",
+            "detectionRule": "py.cryptography.rsa.padding.pkcs1v15",
+            "pqgateId": "PQG-4D8922A0",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.collision-broken-hash",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Hash function (SHA-1). SHA-1 is collision-broken. Do not use it for signatures, certificates or integrity checks; use SHA-256 or stronger (SHA-384 for CNSA 2.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 46,
+                  "snippet": {
+                    "text": "s2 = priv.sign(data, padding.PKCS1v15(), hashes.SHA1())  # note: RSA, SHA-1"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "aa9f006fc350ae87d08196a09eada416"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "SHA-1",
+            "confidence": 0.95,
+            "context": "production",
+            "detectionRule": "py.cryptography.hash",
+            "pqgateId": "PQG-AA9F006F",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "RSA signature with PSS padding (RSA). RSA signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 26,
+                  "snippet": {
+                    "text": "s3 = priv.sign(data, padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=32), hashes.SHA256())  # note: RSA, SHA-256, SHA-256"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "85526d311f79fe747bccee3a0d3a9bba"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA",
+            "confidence": 0.9,
+            "context": "production",
+            "detectionRule": "py.cryptography.rsa.padding.pss",
+            "pqgateId": "PQG-85526D31",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.classically-broken",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Symmetric cipher (AES-ECB). AES-ECB is already unsafe against classical attacks and is disallowed today, independent of quantum computing."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 10,
+                  "snippet": {
+                    "text": "c2 = Cipher(algorithms.AES(key), modes.ECB())  # note: AES-ECB"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "c3b20a443aa7d62263da2f499d9ef9be"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "AES-ECB",
+            "confidence": 0.95,
+            "context": "production",
+            "detectionRule": "py.cryptography.cipher",
+            "pqgateId": "PQG-C3B20A44",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.classically-broken",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Symmetric cipher (3DES-CBC). 3DES-CBC is already unsafe against classical attacks and is disallowed today, independent of quantum computing."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 10,
+                  "snippet": {
+                    "text": "c3 = Cipher(algorithms.TripleDES(key), modes.CBC(iv))  # note: 3DES-CBC"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "6f8f5fad8b67c03411b5c9fe7afc40bc"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "3DES-CBC",
+            "confidence": 0.95,
+            "context": "production",
+            "detectionRule": "py.cryptography.cipher",
+            "pqgateId": "PQG-6F8F5FAD",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.collision-broken-hash",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Hash function (MD5). MD5 is collision-broken. Do not use it for signatures, certificates or integrity checks; use SHA-256 or stronger (SHA-384 for CNSA 2.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/crypto_utils.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 22,
+                  "snippet": {
+                    "text": "h2 = hashes.Hash(hashes.MD5())  # note: MD5"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "b24baa7fe0ce386c9f2f6376da589be9"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "MD5",
+            "confidence": 0.95,
+            "context": "production",
+            "detectionRule": "py.cryptography.hash",
+            "pqgateId": "PQG-B24BAA7F",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.collision-broken-hash",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Hash function (MD5). MD5 is collision-broken. Do not use it for signatures, certificates or integrity checks; use SHA-256 or stronger (SHA-384 for CNSA 2.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_digest.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 12,
+                  "snippet": {
+                    "text": "assert hashlib.md5(b\"x\").hexdigest()"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "55600cace0f8da387bf79c014c39d2f4"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "MD5",
+            "confidence": 0.97,
+            "context": "test",
+            "detectionRule": "py.hashlib.named",
+            "pqgateId": "PQG-55600CAC",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Key pair generation (RSA-2048). RSA-2048 signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/server.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 13,
+                  "snippet": {
+                    "text": "const a = generateKeyPairSync(\"rsa\", { modulusLength: 2048 }); // note: RSA-2048"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "2458aacd37d055faa2f088966d12d203"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA-2048",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "js.node.keypair",
+            "pqgateId": "PQG-2458AACD",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Key pair generation (RSA-4096). RSA-4096 signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/server.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 13,
+                  "snippet": {
+                    "text": "const b = crypto.generateKeyPairSync(\"rsa\", { modulusLength: BITS }); // note: RSA-4096"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "5b80d39460de38416c64fa641eff422b"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA-4096",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "js.node.keypair",
+            "pqgateId": "PQG-5B80D394",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-unspecified",
+          "ruleIndex": 5,
+          "level": "warning",
+          "message": {
+            "text": "Key pair generation (EC-P-256). EC-P-256 is quantum-vulnerable public-key cryptography: deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (key establishment) or ML-DSA (signatures)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/server.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 13,
+                  "snippet": {
+                    "text": "const c = crypto.generateKeyPairSync(\"ec\", { namedCurve: CURVE }); // note: EC-P-256"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "3a2064a3ffbacd0708dabde95af13899"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "EC-P-256",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "js.node.keypair",
+            "pqgateId": "PQG-3A2064A3",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "Key pair generation (Ed25519). Ed25519 signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/server.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 13,
+                  "snippet": {
+                    "text": "const d = nodeCrypto.generateKeyPairSync(\"ed25519\"); // note: Ed25519"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "d3ee1d9741d8fe4071b43c7c3fc52961"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "Ed25519",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "js.node.keypair",
+            "pqgateId": "PQG-D3EE1D97",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.classically-broken",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Key pair generation (RSA-1024). RSA-1024 is already unsafe against classical attacks and is disallowed today, independent of quantum computing."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/server.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 13,
+                  "snippet": {
+                    "text": "const f = crypto.generateKeyPairSync(\"rsa\", { modulusLength: 1024 }); // note: RSA-1024"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "0f0b53c620ba9d287d36828a5340dcdf"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA-1024",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "js.node.keypair",
+            "pqgateId": "PQG-0F0B53C6",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-key-establishment",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "ECDH key agreement (combined with ML-KEM-768 in a hybrid key exchange) (ECDH-P-384). ECDH-P-384 key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/server.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 13,
+                  "snippet": {
+                    "text": "const g = crypto.createECDH(\"secp384r1\"); // note: ECDH-P-384"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "3b8f44ffa77e3aa8c12811c9410905bc"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "ECDH-P-384",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "js.node.ecdh",
+            "pqgateId": "PQG-3B8F44FF",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-key-establishment",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Finite-field Diffie-Hellman (named MODP group) (combined with ML-KEM-768 in a hybrid key exchange) (DH-2048). DH-2048 key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/server.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 13,
+                  "snippet": {
+                    "text": "const h = crypto.getDiffieHellman(\"modp14\"); // note: DH-2048"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "5fc87fb272a86af799b0576a66fab380"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "DH-2048",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "js.node.dh.group",
+            "pqgateId": "PQG-5FC87FB2",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.classically-broken",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Symmetric cipher (3DES-CBC). 3DES-CBC is already unsafe against classical attacks and is disallowed today, independent of quantum computing."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/server.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 14,
+                  "snippet": {
+                    "text": "const c2 = crypto.createCipheriv(\"des-ede3-cbc\", key, iv); // note: 3DES-CBC"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "3c9b7fdbb3bcdbc4177becd8e79c634b"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "3DES-CBC",
+            "confidence": 0.97,
+            "context": "production",
+            "detectionRule": "js.node.cipher",
+            "pqgateId": "PQG-3C9B7FDB",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.classically-broken",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Symmetric cipher (AES-128-ECB). AES-128-ECB is already unsafe against classical attacks and is disallowed today, independent of quantum computing."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/server.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 14,
+                  "snippet": {
+                    "text": "const c3 = crypto.createCipheriv(\"aes-128-ecb\", key, null); // note: AES-128-ECB"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "480380d09adc54d36b0b6755c274817d"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "AES-128-ECB",
+            "confidence": 0.97,
+            "context": "production",
+            "detectionRule": "js.node.cipher",
+            "pqgateId": "PQG-480380D0",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.collision-broken-hash",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Hash function (MD5). MD5 is collision-broken. Do not use it for signatures, certificates or integrity checks; use SHA-256 or stronger (SHA-384 for CNSA 2.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/server.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 14,
+                  "snippet": {
+                    "text": "const h2 = createHash(\"md5\").update(data).digest(\"hex\"); // note: MD5"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "8bc34ab71e9cf33af597a62ea4665568"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "MD5",
+            "confidence": 0.97,
+            "context": "production",
+            "detectionRule": "js.node.hash",
+            "pqgateId": "PQG-8BC34AB7",
+            "quantumStatus": "classically-broken"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-signature",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "WebCrypto key generation (ECDSA-P-384). ECDSA-P-384 signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/server.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 20,
+                  "snippet": {
+                    "text": "const k1 = await crypto.subtle.generateKey({ name: \"ECDSA\", namedCurve: \"P-384\" }, true, [\"sign\"]); // note: ECDSA-P-384"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "5369e1e55db652c0a13c58724161fc51"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "ECDSA-P-384",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "js.webcrypto.generatekey",
+            "pqgateId": "PQG-5369E1E5",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.qv-key-establishment",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "WebCrypto key generation (RSA-3072). RSA-3072 key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/server.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 20,
+                  "snippet": {
+                    "text": "const k2 = await window.crypto.subtle.generateKey({ name: \"RSA-OAEP\", modulusLength: 3072, publicExponent: new Uint8Array([1, 0, 1]), hash: \"SHA-256\" }, true, [\"encrypt\"]); // note: RSA-3072"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "de952758769b9ad73523dcd7aef9809e"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "RSA-3072",
+            "confidence": 0.98,
+            "context": "production",
+            "detectionRule": "js.webcrypto.generatekey",
+            "pqgateId": "PQG-DE952758",
+            "quantumStatus": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "nist8547.collision-broken-hash",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "WebCrypto digest (SHA-1). SHA-1 is collision-broken. Do not use it for signatures, certificates or integrity checks; use SHA-256 or stronger (SHA-384 for CNSA 2.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/server.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 19,
+                  "snippet": {
+                    "text": "const d = await crypto.subtle.digest(\"SHA-1\", data); // note: SHA-1"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqgateFingerprint/v1": "8f3de7aeb713bf34faf45313b026a6ca"
+          },
+          "baselineState": "new",
+          "properties": {
+            "algorithm": "SHA-1",
+            "confidence": 0.97,
+            "context": "production",
+            "detectionRule": "js.webcrypto.digest",
+            "pqgateId": "PQG-8F3DE7AE",
+            "quantumStatus": "classically-broken"
+          }
+        }
+      ],
+      "automationDetails": {
+        "id": "pqgate/"
+      }
+    }
+  ]
+}

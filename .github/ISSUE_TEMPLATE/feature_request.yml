@@ -1,0 +1,20 @@
+name: Feature request
+description: A new library, language, policy pack, output or workflow.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should pqgate do? For a new library, link its API docs.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

@@ -1,0 +1,188 @@
+name: pqgate
+description: Find quantum-vulnerable cryptography, write a CycloneDX CBOM and SARIF, and fail pull requests only on new findings.
+author: skayyyone
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  version:
+    description: pqgate release to use, for example v0.1.0, or "latest".
+    default: latest
+  path:
+    description: Directory to scan.
+    default: .
+  policy:
+    description: Comma-separated policy packs (nist-ir-8547, cnsa-2.0) or paths to policy YAML files.
+    default: nist-ir-8547
+  fail-on:
+    description: Fail on new findings at or above this severity (critical, high, medium, low, info, none).
+    default: high
+  diff-base:
+    description: >
+      Git ref whose findings are treated as existing. Defaults to the pull
+      request base commit on pull_request events; empty elsewhere.
+    default: ""
+  baseline:
+    description: Baseline file of accepted findings (default .pqgate-baseline.json when present).
+    default: ""
+  tls-targets:
+    description: Comma-separated host:port TLS endpoints to probe. Only probe systems you are authorized to test.
+    default: ""
+  args:
+    description: Extra arguments passed to pqgate scan.
+    default: ""
+  upload-sarif:
+    description: Upload SARIF to GitHub code scanning (needs security-events write).
+    default: "true"
+  comment:
+    description: Post or update one pull-request comment with new findings (needs pull-requests write).
+    default: "true"
+  cbom:
+    description: Path to write the CycloneDX CBOM to.
+    default: pqgate-cbom.json
+  verify-provenance:
+    description: Verify the downloaded binary's GitHub build provenance attestation with the gh CLI.
+    default: "true"
+  token:
+    description: Token for downloading releases, uploading SARIF and commenting.
+    default: ${{ github.token }}
+
+outputs:
+  sarif:
+    description: Path of the SARIF file.
+    value: ${{ steps.scan.outputs.sarif }}
+  cbom:
+    description: Path of the CBOM file.
+    value: ${{ steps.scan.outputs.cbom }}
+  exit-code:
+    description: pqgate exit code (0 clean, 1 new findings at or above fail-on, 2 error).
+    value: ${{ steps.scan.outputs.exit-code }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install pqgate
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        PQGATE_VERSION: ${{ inputs.version }}
+        VERIFY: ${{ inputs.verify-provenance }}
+        ACTION_REPO: skayyyone/pqgate
+      run: |
+        set -euo pipefail
+        case "$RUNNER_OS" in
+          Linux) os=linux; ext=tar.gz ;;
+          macOS) os=darwin; ext=tar.gz ;;
+          Windows) os=windows; ext=zip ;;
+          *) echo "::error::unsupported runner OS $RUNNER_OS"; exit 2 ;;
+        esac
+        case "$RUNNER_ARCH" in
+          X64) arch=amd64 ;;
+          ARM64) arch=arm64 ;;
+          *) echo "::error::unsupported runner architecture $RUNNER_ARCH"; exit 2 ;;
+        esac
+        api() { curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$@"; }
+        tag="$PQGATE_VERSION"
+        if [ "$tag" = latest ]; then
+          tag=$(api "https://api.github.com/repos/$ACTION_REPO/releases/latest" | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')
+        fi
+        case "$tag" in v[0-9]*) ;; *) echo "::error::invalid version $tag"; exit 2 ;; esac
+        ver="${tag#v}"
+        dir="$RUNNER_TEMP/pqgate-$ver"
+        mkdir -p "$dir"
+        cd "$dir"
+        archive="pqgate_${ver}_${os}_${arch}.${ext}"
+        base="https://github.com/$ACTION_REPO/releases/download/$tag"
+        curl -fsSLO "$base/$archive"
+        curl -fsSLO "$base/checksums.txt"
+        grep " ${archive}\$" checksums.txt > expected.txt
+        if command -v sha256sum >/dev/null; then sha256sum -c expected.txt; else shasum -a 256 -c expected.txt; fi
+        if [ "$VERIFY" = true ]; then
+          if command -v gh >/dev/null; then
+            gh attestation verify "$archive" --repo "$ACTION_REPO"
+          else
+            echo "::warning::gh CLI not found; skipping provenance verification (checksum verified)"
+          fi
+        fi
+        if [ "$ext" = zip ]; then unzip -q -o "$archive"; else tar -xzf "$archive"; fi
+        echo "$dir" >> "$GITHUB_PATH"
+
+    - name: Fetch pull request base
+      if: github.event_name == 'pull_request' || github.event_name == 'pull_request_target'
+      shell: bash
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      run: |
+        git fetch --no-tags --depth=1 origin "$BASE_SHA" || echo "::warning::could not fetch the base commit; all findings will be treated as new"
+
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        POLICY: ${{ inputs.policy }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        DIFF_BASE: ${{ inputs.diff-base || github.event.pull_request.base.sha }}
+        BASELINE: ${{ inputs.baseline }}
+        TLS_TARGETS: ${{ inputs.tls-targets }}
+        EXTRA_ARGS: ${{ inputs.args }}
+        CBOM: ${{ inputs.cbom }}
+      run: |
+        set -uo pipefail
+        sarif="$RUNNER_TEMP/pqgate.sarif"
+        md="$RUNNER_TEMP/pqgate-comment.md"
+        args=(scan "$SCAN_PATH" --policy "$POLICY" --fail-on "$FAIL_ON" --sarif "$sarif" --cbom "$CBOM" --markdown "$md")
+        if [ -n "$DIFF_BASE" ] && git cat-file -e "${DIFF_BASE}^{commit}" 2>/dev/null; then args+=(--diff-base "$DIFF_BASE"); fi
+        [ -n "$BASELINE" ] && args+=(--baseline "$BASELINE")
+        [ -n "$TLS_TARGETS" ] && args+=(--tls "$TLS_TARGETS")
+        # shellcheck disable=SC2206 # word splitting of extra args is intended
+        [ -n "$EXTRA_ARGS" ] && args+=($EXTRA_ARGS)
+        pqgate "${args[@]}"
+        code=$?
+        {
+          echo "sarif=$sarif"
+          echo "cbom=$CBOM"
+          echo "markdown=$md"
+          echo "exit-code=$code"
+        } >> "$GITHUB_OUTPUT"
+        [ -f "$md" ] && cat "$md" >> "$GITHUB_STEP_SUMMARY"
+        exit 0
+
+    - name: Upload SARIF
+      if: inputs.upload-sarif == 'true' && steps.scan.outputs.exit-code != '2'
+      uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      continue-on-error: true
+      with:
+        sarif_file: ${{ steps.scan.outputs.sarif }}
+        category: pqgate
+        token: ${{ inputs.token }}
+
+    - name: Comment on pull request
+      if: inputs.comment == 'true' && github.event.pull_request.number && steps.scan.outputs.exit-code != '2'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        REPO: ${{ github.repository }}
+        PR: ${{ github.event.pull_request.number }}
+        BODY_FILE: ${{ steps.scan.outputs.markdown }}
+      run: |
+        set -uo pipefail
+        marker='<!-- pqgate-report -->'
+        id=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" --jq "[.[] | select(.body | contains(\"$marker\"))][0].id // empty" 2>/dev/null || true)
+        if [ -n "$id" ]; then
+          gh api -X PATCH "repos/$REPO/issues/comments/$id" -F "body=@$BODY_FILE" >/dev/null || echo "::warning::could not update the pqgate comment"
+        else
+          gh api -X POST "repos/$REPO/issues/$PR/comments" -F "body=@$BODY_FILE" >/dev/null || echo "::warning::could not post a comment (fork pull requests have a read-only token)"
+        fi
+
+    - name: Gate
+      shell: bash
+      env:
+        CODE: ${{ steps.scan.outputs.exit-code }}
+      run: |
+        case "$CODE" in
+          0) echo "pqgate: no new findings at or above the threshold" ;;
+          1) echo "::error::pqgate: new quantum-vulnerable or broken cryptography at or above the threshold"; exit 1 ;;
+          *) echo "::error::pqgate failed to run (exit $CODE)"; exit 2 ;;
+        esac

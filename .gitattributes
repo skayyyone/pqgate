@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.go text eol=lf
+*.der binary
+*.png binary
+# Fixtures and schemas are test data, not project source.
+testdata/** linguist-vendored
+internal/report/cbom/registry_gen.go linguist-generated

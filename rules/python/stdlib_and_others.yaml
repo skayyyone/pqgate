@@ -1,0 +1,197 @@
+# Python standard library and other common crypto packages
+rules:
+  - id: py.hashlib.named
+    language: python
+    library: hashlib
+    message: Hash function
+    calls:
+      - hashlib.md5
+      - hashlib.sha1
+      - hashlib.sha224
+      - hashlib.sha256
+      - hashlib.sha384
+      - hashlib.sha512
+      - hashlib.sha3_224
+      - hashlib.sha3_256
+      - hashlib.sha3_384
+      - hashlib.sha3_512
+      - hashlib.shake_128
+      - hashlib.shake_256
+      - hashlib.blake2b
+      - hashlib.blake2s
+    params:
+      name: { callee: 1 }
+      usedforsecurity: { kw: usedforsecurity }
+    emit: { algorithm: $name, primitive: hash, function: digest }
+    non_security_if: { usedforsecurity: "false" }
+    confidence: 0.97
+
+  - id: py.hashlib.new
+    language: python
+    library: hashlib
+    message: Hash function chosen by name
+    calls: [hashlib.new]
+    params:
+      name: { pos: 0, kw: name }
+      usedforsecurity: { kw: usedforsecurity }
+    emit: { algorithm: $name, primitive: hash, function: digest }
+    non_security_if: { usedforsecurity: "false" }
+    confidence: 0.95
+
+  - id: py.hashlib.pbkdf2
+    language: python
+    library: hashlib
+    message: PBKDF2 key derivation
+    calls: [hashlib.pbkdf2_hmac]
+    emit: { algorithm: PBKDF2, function: keyderive }
+    confidence: 0.97
+
+  - id: py.hmac.new
+    language: python
+    library: hmac
+    message: HMAC
+    calls: [hmac.new, hmac.digest]
+    emit: { algorithm: HMAC, function: tag }
+    confidence: 0.95
+
+  - id: py.rsa.newkeys
+    language: python
+    library: rsa
+    message: RSA key pair generation (python-rsa)
+    calls: [rsa.newkeys]
+    params:
+      nbits: { pos: 0, kw: nbits }
+    emit: { algorithm: RSA, key_size: $nbits, function: keygen }
+    confidence: 0.95
+
+  - id: py.ecdsa.generate
+    language: python
+    library: ecdsa
+    message: ECDSA key generation (python-ecdsa)
+    calls: [ecdsa.SigningKey.generate, ecdsa.keys.SigningKey.generate]
+    params:
+      curve:
+        kw: curve
+        default: NIST192p
+        map: { nist192p: P-192, nist224p: P-224, nist256p: P-256, nist384p: P-384, nist521p: P-521, secp256k1: secp256k1, ed25519: Ed25519, ed448: Ed448, brainpoolp256r1: brainpoolP256r1, brainpoolp384r1: brainpoolP384r1, brainpoolp512r1: brainpoolP512r1 }
+    emit: { algorithm: ECDSA, curve: $curve, function: keygen }
+    confidence: 0.95
+
+  - id: py.paramiko.keygen
+    language: python
+    library: paramiko
+    message: SSH key generation (paramiko)
+    calls: [paramiko.RSAKey.generate, paramiko.rsakey.RSAKey.generate, paramiko.DSSKey.generate, paramiko.dsskey.DSSKey.generate]
+    params:
+      kind: { callee: 2, map: { rsakey: RSA, dsskey: DSA } }
+      bits: { pos: 0, kw: bits }
+    emit: { algorithm: $kind, key_size: $bits, function: keygen }
+    confidence: 0.95
+
+  - id: py.paramiko.ecdsa.keygen
+    language: python
+    library: paramiko
+    message: SSH ECDSA key generation (paramiko)
+    calls: [paramiko.ECDSAKey.generate, paramiko.ecdsakey.ECDSAKey.generate]
+    params:
+      curve: { pos: 0, kw: curve, default: SECP256R1 }
+      bits: { kw: bits, map: { "256": P-256, "384": P-384, "521": P-521 } }
+    emit: { algorithm: ECDSA, curve: $bits|$curve, function: keygen }
+    confidence: 0.95
+
+  - id: py.paramiko.keyload
+    language: python
+    library: paramiko
+    message: SSH private key load (paramiko)
+    calls:
+      - paramiko.RSAKey.from_private_key_file
+      - paramiko.RSAKey.from_private_key
+      - paramiko.DSSKey.from_private_key_file
+      - paramiko.ECDSAKey.from_private_key_file
+      - paramiko.Ed25519Key.from_private_key_file
+    params:
+      kind: { callee: 2, map: { rsakey: RSA, dsskey: DSA, ecdsakey: ECDSA, ed25519key: Ed25519 } }
+    emit: { algorithm: $kind, function: other }
+    confidence: 0.9
+
+  - id: py.jwt.encode
+    language: python
+    library: PyJWT / python-jose
+    message: JWT signing
+    calls: [jwt.encode, jose.jwt.encode, jwt.api_jwt.encode]
+    params:
+      alg: { pos: 2, kw: algorithm, default: HS256 }
+    emit: { algorithm: $alg, function: sign }
+    confidence: 0.9
+
+  - id: py.jws.sign
+    language: python
+    library: python-jose
+    message: JWS signing
+    calls: [jose.jws.sign]
+    params:
+      alg: { pos: 2, kw: algorithm, default: HS256 }
+    emit: { algorithm: $alg, function: sign }
+    confidence: 0.9
+
+  - id: py.nacl.signing
+    language: python
+    library: PyNaCl
+    message: Ed25519 signing key (PyNaCl)
+    calls: [nacl.signing.SigningKey.generate, nacl.signing.SigningKey]
+    emit: { algorithm: Ed25519, function: keygen }
+    confidence: 0.95
+
+  - id: py.nacl.box
+    language: python
+    library: PyNaCl
+    message: X25519 key (PyNaCl Box)
+    calls: [nacl.public.PrivateKey.generate, nacl.public.PrivateKey, nacl.public.Box]
+    emit: { algorithm: X25519, function: keygen }
+    confidence: 0.9
+
+  - id: py.oqs.kem
+    language: python
+    library: liboqs-python
+    message: Post-quantum KEM (liboqs)
+    calls: [oqs.KeyEncapsulation, oqs.oqs.KeyEncapsulation]
+    params:
+      alg: { pos: 0, kw: alg_name }
+    emit: { algorithm: $alg, primitive: kem, function: keygen }
+    confidence: 0.95
+
+  - id: py.oqs.sig
+    language: python
+    library: liboqs-python
+    message: Post-quantum signature (liboqs)
+    calls: [oqs.Signature, oqs.oqs.Signature]
+    params:
+      alg: { pos: 0, kw: alg_name }
+    emit: { algorithm: $alg, primitive: signature, function: sign }
+    confidence: 0.95
+
+  - id: py.pqcrypto.kem
+    language: python
+    library: pqcrypto
+    message: Post-quantum KEM (pqcrypto)
+    calls:
+      - pqcrypto.kem.ml_kem_512.generate_keypair
+      - pqcrypto.kem.ml_kem_768.generate_keypair
+      - pqcrypto.kem.ml_kem_1024.generate_keypair
+    params:
+      alg: { callee: 2 }
+    emit: { algorithm: $alg, function: keygen }
+    confidence: 0.95
+
+  - id: py.pqcrypto.sign
+    language: python
+    library: pqcrypto
+    message: Post-quantum signature (pqcrypto)
+    calls:
+      - pqcrypto.sign.ml_dsa_44.generate_keypair
+      - pqcrypto.sign.ml_dsa_65.generate_keypair
+      - pqcrypto.sign.ml_dsa_87.generate_keypair
+    params:
+      alg: { callee: 2 }
+    emit: { algorithm: $alg, function: keygen }
+    confidence: 0.95

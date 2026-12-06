@@ -1,0 +1,92 @@
+# NIST IR 8547 (final), "Transition to Post-Quantum Cryptography Standards".
+# pqgate reports readiness evidence against this transition schedule; it
+# does not certify compliance.
+id: nist-ir-8547
+name: NIST IR 8547 transition to post-quantum cryptography
+description: >
+  Flags quantum-vulnerable public-key algorithms (deprecated after 2030 and
+  disallowed after 2035) and algorithms that are already unsafe today.
+citation:
+  title: "NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)"
+  url: https://csrc.nist.gov/pubs/ir/8547/final
+rules:
+  - id: nist8547.tls-legacy-protocol
+    title: Legacy TLS/SSL protocol enabled
+    when: { kind: [protocol], family: [TLS-Legacy] }
+    status: disallowed
+    severity: high
+    message: "{{.Name}} is enabled; TLS 1.0, TLS 1.1 and SSL are not approved. Require TLS 1.2 or later (TLS 1.3 for hybrid ML-KEM key exchange)."
+    fix: disable-legacy-tls
+    citation:
+      title: "NIST SP 800-52 Rev. 2: Guidelines for TLS Implementations"
+      url: https://csrc.nist.gov/pubs/sp/800/52/r2/final
+
+  - id: nist8547.dependency
+    title: Crypto-bearing dependency
+    when: { kind: [library] }
+    status: info
+    severity: info
+    message: "Crypto-bearing dependency {{.Name}} is present; check which of its algorithms you use."
+
+  - id: nist8547.unresolved
+    title: Algorithm not statically resolvable
+    when: { family: [Unknown] }
+    status: unknown
+    severity: info
+    message: "Cryptographic call whose algorithm is chosen at runtime ({{.Name}}); pqgate could not resolve it statically."
+
+  - id: nist8547.collision-broken-hash
+    title: Collision-broken hash function
+    when: { family: [MD4, MD5, SHA-1], primitive: [hash] }
+    status: deprecated
+    severity: medium
+    message: "{{.Name}} is collision-broken. Do not use it for signatures, certificates or integrity checks; use SHA-256 or stronger (SHA-384 for CNSA 2.0)."
+    fix: replace-broken-hash
+    citation:
+      title: "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths"
+      url: https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+
+  - id: nist8547.classically-broken
+    title: Classically broken algorithm
+    when: { quantum: [classically-broken] }
+    status: disallowed
+    severity: high
+    message: "{{.Name}} is already unsafe against classical attacks and is disallowed today, independent of quantum computing."
+    fix: replace-broken-crypto
+    citation:
+      title: "NIST SP 800-131A Rev. 2: Transitioning the Use of Cryptographic Algorithms and Key Lengths"
+      url: https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+
+  - id: nist8547.qv-key-establishment
+    title: Quantum-vulnerable key establishment
+    when: { quantum: [vulnerable], primitive: [key-agree, pke, kem] }
+    status: deprecated
+    severity: high
+    deadline: "deprecated after 2030, disallowed after 2035"
+    message: "{{.Name}} key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
+    fix: migrate-kem
+
+  - id: nist8547.qv-signature
+    title: Quantum-vulnerable signature
+    when: { quantum: [vulnerable], primitive: [signature] }
+    status: deprecated
+    severity: medium
+    deadline: "deprecated after 2030, disallowed after 2035"
+    message: "{{.Name}} signatures are quantum-vulnerable: deprecated after 2030 and disallowed after 2035. Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+    fix: migrate-signature
+
+  - id: nist8547.qv-unspecified
+    title: Quantum-vulnerable public-key algorithm
+    when: { quantum: [vulnerable] }
+    status: deprecated
+    severity: medium
+    deadline: "deprecated after 2030, disallowed after 2035"
+    message: "{{.Name}} is quantum-vulnerable public-key cryptography: deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (key establishment) or ML-DSA (signatures)."
+    fix: migrate-public-key
+
+  - id: nist8547.pq-ready
+    title: Post-quantum algorithm in use
+    when: { quantum: [safe], family: [ML-KEM, ML-DSA, SLH-DSA, FN-DSA, LMS, XMSS, X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, mlkem768x25519-sha256, sntrup761x25519-sha512, X25519Kyber768Draft00] }
+    status: acceptable
+    severity: none
+    message: "{{.Name}} is a NIST post-quantum (or PQ/T hybrid) algorithm."

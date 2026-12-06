@@ -1,0 +1,221 @@
+# Popular JavaScript/TypeScript crypto libraries
+rules:
+  - id: js.jsonwebtoken.sign
+    language: javascript
+    library: jsonwebtoken
+    message: JWT signing
+    calls: [jsonwebtoken.sign]
+    params:
+      alg: { pos: 2, path: algorithm, default: HS256 }
+    emit: { algorithm: $alg, function: sign }
+    confidence: 0.92
+
+  - id: js.jose.generatekeypair
+    language: javascript
+    library: jose
+    message: JOSE key pair generation
+    calls: [jose.generateKeyPair, jose.generateSecret]
+    params:
+      alg: { pos: 0 }
+      crv: { pos: 1, path: crv }
+      bits: { pos: 1, path: modulusLength }
+    emit: { algorithm: $alg, curve: $crv, key_size: $bits, function: keygen }
+    confidence: 0.97
+
+  - id: js.jose.import
+    language: javascript
+    library: jose
+    message: JOSE key import
+    calls: [jose.importJWK, jose.importPKCS8, jose.importSPKI, jose.importX509]
+    params:
+      alg: { pos: 1 }
+    require: [alg]
+    emit: { algorithm: $alg, function: other }
+    confidence: 0.9
+
+  - id: js.jose.header
+    language: javascript
+    library: jose
+    message: JOSE protected header algorithm
+    calls:
+      - jose.SignJWT().setProtectedHeader
+      - jose.CompactSign().setProtectedHeader
+      - jose.FlattenedSign().setProtectedHeader
+      - jose.GeneralSign().addSignature().setProtectedHeader
+      - jose.EncryptJWT().setProtectedHeader
+      - jose.CompactEncrypt().setProtectedHeader
+    params:
+      alg: { pos: 0, path: alg }
+    require: [alg]
+    emit: { algorithm: $alg, function: sign }
+    confidence: 0.92
+
+  - id: js.forge.rsa.keygen
+    language: javascript
+    library: node-forge
+    message: RSA key pair generation (node-forge)
+    calls: [node-forge.pki.rsa.generateKeyPair, node-forge.rsa.generateKeyPair]
+    params:
+      bitsobj: { pos: 0, path: bits }
+      bits: { pos: 0 }
+    emit: { algorithm: RSA, key_size: $bitsobj|$bits, function: keygen }
+    confidence: 0.97
+
+  - id: js.forge.ed25519
+    language: javascript
+    library: node-forge
+    message: Ed25519 key generation (node-forge)
+    calls: [node-forge.pki.ed25519.generateKeyPair]
+    emit: { algorithm: Ed25519, function: keygen }
+    confidence: 0.97
+
+  - id: js.forge.md
+    language: javascript
+    library: node-forge
+    message: Hash function (node-forge)
+    calls:
+      - node-forge.md.md5.create
+      - node-forge.md.sha1.create
+      - node-forge.md.sha256.create
+      - node-forge.md.sha384.create
+      - node-forge.md.sha512.create
+    params:
+      alg: { callee: 2 }
+    emit: { algorithm: $alg, primitive: hash, function: digest }
+    confidence: 0.97
+
+  - id: js.forge.cipher
+    language: javascript
+    library: node-forge
+    message: Symmetric cipher (node-forge)
+    calls: [node-forge.cipher.createCipher, node-forge.cipher.createDecipher]
+    params:
+      alg: { pos: 0 }
+    emit: { algorithm: $alg, function: encrypt }
+    confidence: 0.95
+
+  - id: js.node-rsa
+    language: javascript
+    library: node-rsa
+    message: RSA key (node-rsa)
+    calls: [node-rsa]
+    params:
+      bits: { pos: 0, path: b }
+    emit: { algorithm: RSA, key_size: $bits, function: keygen }
+    confidence: 0.95
+
+  - id: js.elliptic.ec
+    language: javascript
+    library: elliptic
+    message: Elliptic-curve context (elliptic)
+    calls: [elliptic.ec]
+    params:
+      curve: { pos: 0 }
+    emit: { algorithm: EC, curve: $curve, function: keygen }
+    confidence: 0.95
+
+  - id: js.elliptic.eddsa
+    language: javascript
+    library: elliptic
+    message: EdDSA context (elliptic)
+    calls: [elliptic.eddsa]
+    params:
+      curve: { pos: 0 }
+    emit: { algorithm: EdDSA, curve: $curve, function: sign }
+    confidence: 0.95
+
+  - id: js.noble.curves
+    language: javascript
+    library: "@noble/curves"
+    message: Elliptic-curve operation (@noble/curves)
+    calls:
+      - "@noble/curves/secp256k1.secp256k1.sign"
+      - "@noble/curves/secp256k1.secp256k1.getPublicKey"
+      - "@noble/curves/secp256k1.js.secp256k1.sign"
+      - "@noble/curves/secp256k1.js.secp256k1.getPublicKey"
+      - "@noble/curves/p256.p256.sign"
+      - "@noble/curves/p256.p256.getPublicKey"
+      - "@noble/curves/nist.p256.sign"
+      - "@noble/curves/nist.js.p256.sign"
+      - "@noble/curves/p384.p384.sign"
+      - "@noble/curves/nist.p384.sign"
+      - "@noble/curves/nist.js.p384.sign"
+      - "@noble/curves/ed25519.ed25519.sign"
+      - "@noble/curves/ed25519.ed25519.getPublicKey"
+      - "@noble/curves/ed25519.js.ed25519.sign"
+      - "@noble/curves/ed25519.js.ed25519.getPublicKey"
+      - "@noble/curves/ed25519.x25519.getSharedSecret"
+      - "@noble/curves/ed25519.js.x25519.getSharedSecret"
+    params:
+      curve: { callee: 2, map: { secp256k1: secp256k1, p256: P-256, p384: P-384, ed25519: Ed25519, x25519: X25519 } }
+      fam: { callee: 2, map: { secp256k1: ECDSA, p256: ECDSA, p384: ECDSA, ed25519: EdDSA, x25519: ECDH } }
+    emit: { algorithm: $fam, curve: $curve, function: sign }
+    confidence: 0.95
+
+  - id: js.noble.pq
+    language: javascript
+    library: "@noble/post-quantum"
+    message: Post-quantum algorithm (@noble/post-quantum)
+    calls:
+      - "@noble/post-quantum/ml-kem.ml_kem512.keygen"
+      - "@noble/post-quantum/ml-kem.ml_kem768.keygen"
+      - "@noble/post-quantum/ml-kem.ml_kem1024.keygen"
+      - "@noble/post-quantum/ml-kem.js.ml_kem512.keygen"
+      - "@noble/post-quantum/ml-kem.js.ml_kem768.keygen"
+      - "@noble/post-quantum/ml-kem.js.ml_kem1024.keygen"
+      - "@noble/post-quantum/ml-dsa.ml_dsa44.keygen"
+      - "@noble/post-quantum/ml-dsa.ml_dsa65.keygen"
+      - "@noble/post-quantum/ml-dsa.ml_dsa87.keygen"
+      - "@noble/post-quantum/ml-dsa.js.ml_dsa44.keygen"
+      - "@noble/post-quantum/ml-dsa.js.ml_dsa65.keygen"
+      - "@noble/post-quantum/ml-dsa.js.ml_dsa87.keygen"
+    params:
+      alg: { callee: 2 }
+    emit: { algorithm: $alg, function: keygen }
+    confidence: 0.97
+
+  - id: js.tweetnacl
+    language: javascript
+    library: tweetnacl
+    message: NaCl key pair (tweetnacl)
+    calls: [tweetnacl.sign.keyPair, tweetnacl.box.keyPair, tweetnacl.sign.keyPair.fromSeed, tweetnacl.box.keyPair.fromSecretKey]
+    params:
+      kind: { callee: 2, map: { sign: Ed25519, box: X25519, keypair: "~" } }
+      kind3: { callee: 3, map: { sign: Ed25519, box: X25519 } }
+    emit: { algorithm: $kind|$kind3, function: keygen }
+    confidence: 0.95
+
+  - id: js.cryptojs
+    language: javascript
+    library: crypto-js
+    message: crypto-js primitive
+    calls:
+      - crypto-js.MD5
+      - crypto-js.SHA1
+      - crypto-js.SHA256
+      - crypto-js.SHA512
+      - crypto-js.SHA3
+      - crypto-js.RIPEMD160
+      - crypto-js.HmacMD5
+      - crypto-js.HmacSHA1
+      - crypto-js.HmacSHA256
+      - crypto-js.HmacSHA512
+      - crypto-js.AES.encrypt
+      - crypto-js.AES.decrypt
+      - crypto-js.DES.encrypt
+      - crypto-js.DES.decrypt
+      - crypto-js.TripleDES.encrypt
+      - crypto-js.TripleDES.decrypt
+      - crypto-js.RC4.encrypt
+      - crypto-js.RC4.decrypt
+      - crypto-js.PBKDF2
+      - crypto-js/md5
+      - crypto-js/sha1
+      - crypto-js/sha256
+      - crypto-js/aes.encrypt
+      - crypto-js/tripledes.encrypt
+    params:
+      last: { callee: 1, map: { encrypt: "~", decrypt: "~", crypto-js/md5: MD5, crypto-js/sha1: SHA-1, crypto-js/sha256: SHA-256, sha3: SHA3-512, hmacmd5: HMAC, hmacsha1: HMAC, hmacsha256: HMAC, hmacsha512: HMAC } }
+      prev: { callee: 2, map: { crypto-js/aes: AES, crypto-js/tripledes: 3DES } }
+    emit: { algorithm: $last|$prev, function: other }
+    confidence: 0.9

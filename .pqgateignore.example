@@ -1,0 +1,4 @@
+# Copy to .pqgateignore. Same syntax as .gitignore; applies even with --no-gitignore.
+legacy/
+third_party/
+**/*.generated.ts

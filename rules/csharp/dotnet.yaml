@@ -1,0 +1,258 @@
+# .NET System.Security.Cryptography and Microsoft.IdentityModel.Tokens
+rules:
+  - id: cs.dotnet.rsa.create
+    language: csharp
+    library: System.Security.Cryptography
+    message: RSA key creation
+    calls:
+      - System.Security.Cryptography.RSA.Create
+      - System.Security.Cryptography.RSACryptoServiceProvider
+      - System.Security.Cryptography.RSACng
+      - System.Security.Cryptography.RSAOpenSsl
+    params:
+      bits: { pos: 0, kw: keySizeInBits }
+    emit: { algorithm: RSA, key_size: $bits, function: keygen }
+    confidence: 0.97
+
+  - id: cs.dotnet.dsa.create
+    language: csharp
+    library: System.Security.Cryptography
+    message: DSA key creation
+    calls:
+      - System.Security.Cryptography.DSA.Create
+      - System.Security.Cryptography.DSACryptoServiceProvider
+      - System.Security.Cryptography.DSACng
+      - System.Security.Cryptography.DSAOpenSsl
+    params:
+      bits: { pos: 0, kw: keySizeInBits }
+    emit: { algorithm: DSA, key_size: $bits, function: keygen }
+    confidence: 0.97
+
+  - id: cs.dotnet.ecdsa.create
+    language: csharp
+    library: System.Security.Cryptography
+    message: ECDSA key creation
+    calls:
+      - System.Security.Cryptography.ECDsa.Create
+      - System.Security.Cryptography.ECDsaCng
+      - System.Security.Cryptography.ECDsaOpenSsl
+    params:
+      curve:
+        pos: 0
+        kw: curve
+        map: { createfromfriendlyname: "~", createfromoid: "~", createfromvalue: "~", "256": P-256, "384": P-384, "521": P-521 }
+    emit: { algorithm: ECDSA, curve: $curve, function: keygen }
+    confidence: 0.97
+
+  - id: cs.dotnet.ecdh.create
+    language: csharp
+    library: System.Security.Cryptography
+    message: ECDH key creation
+    calls:
+      - System.Security.Cryptography.ECDiffieHellman.Create
+      - System.Security.Cryptography.ECDiffieHellmanCng
+      - System.Security.Cryptography.ECDiffieHellmanOpenSsl
+    params:
+      curve:
+        pos: 0
+        kw: curve
+        map: { createfromfriendlyname: "~", createfromoid: "~", createfromvalue: "~", "256": P-256, "384": P-384, "521": P-521 }
+    emit: { algorithm: ECDH, curve: $curve, function: keyderive }
+    confidence: 0.97
+
+  - id: cs.dotnet.rsa.padding
+    language: csharp
+    library: System.Security.Cryptography
+    message: RSA padding mode
+    refs:
+      - System.Security.Cryptography.RSASignaturePadding.Pkcs1
+      - System.Security.Cryptography.RSASignaturePadding.Pss
+      - System.Security.Cryptography.RSAEncryptionPadding.Pkcs1
+      - System.Security.Cryptography.RSAEncryptionPadding.OaepSHA1
+      - System.Security.Cryptography.RSAEncryptionPadding.OaepSHA256
+      - System.Security.Cryptography.RSAEncryptionPadding.OaepSHA384
+      - System.Security.Cryptography.RSAEncryptionPadding.OaepSHA512
+    emit: { algorithm: RSA, padding: $ref, function: other }
+    confidence: 0.85
+
+  - id: cs.dotnet.hash
+    language: csharp
+    library: System.Security.Cryptography
+    message: Hash function
+    calls:
+      - System.Security.Cryptography.MD5.Create
+      - System.Security.Cryptography.MD5.HashData
+      - System.Security.Cryptography.MD5.HashDataAsync
+      - System.Security.Cryptography.SHA1.Create
+      - System.Security.Cryptography.SHA1.HashData
+      - System.Security.Cryptography.SHA1.HashDataAsync
+      - System.Security.Cryptography.SHA256.Create
+      - System.Security.Cryptography.SHA256.HashData
+      - System.Security.Cryptography.SHA384.Create
+      - System.Security.Cryptography.SHA384.HashData
+      - System.Security.Cryptography.SHA512.Create
+      - System.Security.Cryptography.SHA512.HashData
+      - System.Security.Cryptography.SHA3_256.Create
+      - System.Security.Cryptography.SHA3_256.HashData
+      - System.Security.Cryptography.SHA3_384.HashData
+      - System.Security.Cryptography.SHA3_512.HashData
+    params:
+      alg: { callee: 2 }
+    emit: { algorithm: $alg, primitive: hash, function: digest }
+    confidence: 0.97
+
+  - id: cs.dotnet.hash.legacy
+    language: csharp
+    library: System.Security.Cryptography
+    message: Hash function (legacy class)
+    calls:
+      - System.Security.Cryptography.MD5CryptoServiceProvider
+      - System.Security.Cryptography.SHA1Managed
+      - System.Security.Cryptography.SHA1CryptoServiceProvider
+      - System.Security.Cryptography.SHA256Managed
+      - System.Security.Cryptography.SHA384Managed
+      - System.Security.Cryptography.SHA512Managed
+    params:
+      alg: { callee: 1 }
+    emit: { algorithm: $alg, primitive: hash, function: digest }
+    confidence: 0.97
+
+  - id: cs.dotnet.hash.byname
+    language: csharp
+    library: System.Security.Cryptography
+    message: Hash function chosen by name
+    calls: [System.Security.Cryptography.HashAlgorithm.Create, System.Security.Cryptography.CryptoConfig.CreateFromName]
+    params:
+      alg: { pos: 0, kw: hashName }
+    require: [alg]
+    emit: { algorithm: $alg, function: other }
+    confidence: 0.9
+
+  - id: cs.dotnet.hmac
+    language: csharp
+    library: System.Security.Cryptography
+    message: HMAC
+    calls:
+      - System.Security.Cryptography.HMACMD5
+      - System.Security.Cryptography.HMACSHA1
+      - System.Security.Cryptography.HMACSHA256
+      - System.Security.Cryptography.HMACSHA384
+      - System.Security.Cryptography.HMACSHA512
+      - System.Security.Cryptography.HMACMD5.HashData
+      - System.Security.Cryptography.HMACSHA1.HashData
+      - System.Security.Cryptography.HMACSHA256.HashData
+      - System.Security.Cryptography.HMACSHA384.HashData
+      - System.Security.Cryptography.HMACSHA512.HashData
+    emit: { algorithm: HMAC, function: tag }
+    confidence: 0.97
+
+  - id: cs.dotnet.symmetric.create
+    language: csharp
+    library: System.Security.Cryptography
+    message: Symmetric cipher
+    calls:
+      - System.Security.Cryptography.Aes.Create
+      - System.Security.Cryptography.DES.Create
+      - System.Security.Cryptography.TripleDES.Create
+      - System.Security.Cryptography.RC2.Create
+      - System.Security.Cryptography.Rijndael.Create
+    params:
+      alg: { callee: 2 }
+    emit: { algorithm: $alg, function: encrypt }
+    confidence: 0.97
+
+  - id: cs.dotnet.symmetric.class
+    language: csharp
+    library: System.Security.Cryptography
+    message: Symmetric cipher (class)
+    calls:
+      - System.Security.Cryptography.AesManaged
+      - System.Security.Cryptography.AesCryptoServiceProvider
+      - System.Security.Cryptography.AesCng
+      - System.Security.Cryptography.RijndaelManaged
+      - System.Security.Cryptography.DESCryptoServiceProvider
+      - System.Security.Cryptography.TripleDESCryptoServiceProvider
+      - System.Security.Cryptography.TripleDESCng
+      - System.Security.Cryptography.RC2CryptoServiceProvider
+      - System.Security.Cryptography.AesGcm
+      - System.Security.Cryptography.AesCcm
+      - System.Security.Cryptography.ChaCha20Poly1305
+    params:
+      alg: { callee: 1, map: { rijndaelmanaged: AES, aesgcm: AES-GCM, aesccm: AES-CCM, tripledescng: 3DES } }
+    emit: { algorithm: $alg, function: encrypt }
+    confidence: 0.97
+
+  - id: cs.dotnet.ciphermode.ecb
+    language: csharp
+    library: System.Security.Cryptography
+    message: Block cipher in ECB mode (leaks plaintext patterns)
+    refs: [System.Security.Cryptography.CipherMode.ECB]
+    emit: { algorithm: AES, mode: ECB, function: encrypt }
+    confidence: 0.8
+
+  - id: cs.dotnet.pbkdf2
+    language: csharp
+    library: System.Security.Cryptography
+    message: PBKDF2 key derivation
+    calls: [System.Security.Cryptography.Rfc2898DeriveBytes, System.Security.Cryptography.Rfc2898DeriveBytes.Pbkdf2]
+    emit: { algorithm: PBKDF2, function: keyderive }
+    confidence: 0.97
+
+  - id: cs.dotnet.pqc.mlkem
+    language: csharp
+    library: System.Security.Cryptography
+    message: ML-KEM (.NET 10+)
+    calls: [System.Security.Cryptography.MLKem.GenerateKey]
+    params:
+      alg: { pos: 0, kw: algorithm }
+    emit: { algorithm: $alg, primitive: kem, function: keygen }
+    confidence: 0.97
+
+  - id: cs.dotnet.pqc.mldsa
+    language: csharp
+    library: System.Security.Cryptography
+    message: ML-DSA (.NET 10+)
+    calls: [System.Security.Cryptography.MLDsa.GenerateKey]
+    params:
+      alg: { pos: 0, kw: algorithm }
+    emit: { algorithm: $alg, primitive: signature, function: keygen }
+    confidence: 0.97
+
+  - id: cs.dotnet.pqc.slhdsa
+    language: csharp
+    library: System.Security.Cryptography
+    message: SLH-DSA (.NET 10+)
+    calls: [System.Security.Cryptography.SlhDsa.GenerateKey]
+    params:
+      alg: { pos: 0, kw: algorithm }
+    emit: { algorithm: $alg, primitive: signature, function: keygen }
+    confidence: 0.97
+
+  - id: cs.identitymodel.algorithm
+    language: csharp
+    library: Microsoft.IdentityModel.Tokens
+    message: Token signing/encryption algorithm
+    refs:
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.RsaSha256
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.RsaSha384
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.RsaSha512
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.RsaSha256Signature
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.RsaSha384Signature
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.RsaSha512Signature
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.RsaSsaPssSha256
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.RsaSsaPssSha384
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.RsaSsaPssSha512
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.EcdsaSha256
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.EcdsaSha384
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.EcdsaSha512
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.EcdsaSha256Signature
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.HmacSha256
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.HmacSha384
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.HmacSha512
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.RsaOAEP
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.RsaPKCS1
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.EcdhEs
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.Aes128Gcm
+      - Microsoft.IdentityModel.Tokens.SecurityAlgorithms.Aes256Gcm
+    emit: { algorithm: $ref, function: sign }
+    confidence: 0.92
