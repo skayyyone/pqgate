@@ -1,0 +1,220 @@
+# pyca/cryptography (https://cryptography.io)
+rules:
+  - id: py.cryptography.rsa.generate
+    language: python
+    library: pyca/cryptography
+    message: RSA key pair generation
+    calls: [cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key]
+    params:
+      key_size: { pos: 1, kw: key_size }
+    emit: { algorithm: RSA, key_size: $key_size, function: keygen }
+    confidence: 0.98
+
+  - id: py.cryptography.rsa.padding.oaep
+    language: python
+    library: pyca/cryptography
+    message: RSA encryption with OAEP padding
+    calls: [cryptography.hazmat.primitives.asymmetric.padding.OAEP]
+    emit: { algorithm: RSA, primitive: pke, padding: oaep, function: encrypt }
+    confidence: 0.9
+
+  - id: py.cryptography.rsa.padding.pss
+    language: python
+    library: pyca/cryptography
+    message: RSA signature with PSS padding
+    calls: [cryptography.hazmat.primitives.asymmetric.padding.PSS]
+    emit: { algorithm: RSA, primitive: signature, padding: pss, function: sign }
+    confidence: 0.9
+
+  - id: py.cryptography.rsa.padding.pkcs1v15
+    language: python
+    library: pyca/cryptography
+    message: RSA with PKCS#1 v1.5 padding
+    calls: [cryptography.hazmat.primitives.asymmetric.padding.PKCS1v15]
+    emit: { algorithm: RSA, padding: pkcs1v15 }
+    confidence: 0.85
+
+  - id: py.cryptography.ec.generate
+    language: python
+    library: pyca/cryptography
+    message: Elliptic-curve key pair generation
+    calls:
+      - cryptography.hazmat.primitives.asymmetric.ec.generate_private_key
+    params:
+      curve: { pos: 0, kw: curve }
+    emit: { algorithm: EC, curve: $curve, function: keygen }
+    confidence: 0.98
+
+  - id: py.cryptography.ec.derive
+    language: python
+    library: pyca/cryptography
+    message: Elliptic-curve private key derivation
+    calls: [cryptography.hazmat.primitives.asymmetric.ec.derive_private_key]
+    params:
+      curve: { pos: 1, kw: curve }
+    emit: { algorithm: EC, curve: $curve, function: keygen }
+    confidence: 0.95
+
+  - id: py.cryptography.ecdsa
+    language: python
+    library: pyca/cryptography
+    message: ECDSA signature
+    calls: [cryptography.hazmat.primitives.asymmetric.ec.ECDSA]
+    emit: { algorithm: ECDSA, function: sign }
+    confidence: 0.95
+
+  - id: py.cryptography.ecdh
+    language: python
+    library: pyca/cryptography
+    message: ECDH key agreement
+    calls: [cryptography.hazmat.primitives.asymmetric.ec.ECDH]
+    emit: { algorithm: ECDH, function: keyderive }
+    confidence: 0.95
+
+  - id: py.cryptography.dsa.generate
+    language: python
+    library: pyca/cryptography
+    message: DSA key pair generation
+    calls: [cryptography.hazmat.primitives.asymmetric.dsa.generate_private_key]
+    params:
+      key_size: { pos: 0, kw: key_size }
+    emit: { algorithm: DSA, key_size: $key_size, function: keygen }
+    confidence: 0.98
+
+  - id: py.cryptography.dh.generate
+    language: python
+    library: pyca/cryptography
+    message: Finite-field Diffie-Hellman parameter generation
+    calls: [cryptography.hazmat.primitives.asymmetric.dh.generate_parameters]
+    params:
+      key_size: { pos: 1, kw: key_size }
+    emit: { algorithm: DH, key_size: $key_size, function: keygen }
+    confidence: 0.98
+
+  - id: py.cryptography.ed25519
+    language: python
+    library: pyca/cryptography
+    message: Ed25519 key generation
+    calls: [cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.generate]
+    emit: { algorithm: Ed25519, function: keygen }
+    confidence: 0.98
+
+  - id: py.cryptography.ed448
+    language: python
+    library: pyca/cryptography
+    message: Ed448 key generation
+    calls: [cryptography.hazmat.primitives.asymmetric.ed448.Ed448PrivateKey.generate]
+    emit: { algorithm: Ed448, function: keygen }
+    confidence: 0.98
+
+  - id: py.cryptography.x25519
+    language: python
+    library: pyca/cryptography
+    message: X25519 key generation
+    calls: [cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.generate]
+    emit: { algorithm: X25519, function: keygen }
+    confidence: 0.98
+
+  - id: py.cryptography.x448
+    language: python
+    library: pyca/cryptography
+    message: X448 key generation
+    calls: [cryptography.hazmat.primitives.asymmetric.x448.X448PrivateKey.generate]
+    emit: { algorithm: X448, function: keygen }
+    confidence: 0.98
+
+  - id: py.cryptography.mlkem
+    language: python
+    library: pyca/cryptography
+    message: ML-KEM key generation (cryptography >= 47)
+    calls:
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PrivateKey.generate
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PrivateKey.generate
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM768PrivateKey.from_seed_bytes
+      - cryptography.hazmat.primitives.asymmetric.mlkem.MLKEM1024PrivateKey.from_seed_bytes
+    params:
+      alg: { callee: 2, map: { mlkem768privatekey: ML-KEM-768, mlkem1024privatekey: ML-KEM-1024 } }
+    emit: { algorithm: $alg, function: keygen }
+    confidence: 0.98
+
+  - id: py.cryptography.mldsa
+    language: python
+    library: pyca/cryptography
+    message: ML-DSA key generation (cryptography >= 47)
+    calls:
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA44PrivateKey.generate
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA65PrivateKey.generate
+      - cryptography.hazmat.primitives.asymmetric.mldsa.MLDSA87PrivateKey.generate
+    params:
+      alg: { callee: 2, map: { mldsa44privatekey: ML-DSA-44, mldsa65privatekey: ML-DSA-65, mldsa87privatekey: ML-DSA-87 } }
+    emit: { algorithm: $alg, function: keygen }
+    confidence: 0.98
+
+  - id: py.cryptography.hash
+    language: python
+    library: pyca/cryptography
+    message: Hash function
+    calls:
+      - cryptography.hazmat.primitives.hashes.MD5
+      - cryptography.hazmat.primitives.hashes.SHA1
+      - cryptography.hazmat.primitives.hashes.SHA224
+      - cryptography.hazmat.primitives.hashes.SHA256
+      - cryptography.hazmat.primitives.hashes.SHA384
+      - cryptography.hazmat.primitives.hashes.SHA512
+      - cryptography.hazmat.primitives.hashes.SHA512_256
+      - cryptography.hazmat.primitives.hashes.SHA3_256
+      - cryptography.hazmat.primitives.hashes.SHA3_384
+      - cryptography.hazmat.primitives.hashes.SHA3_512
+      - cryptography.hazmat.primitives.hashes.BLAKE2b
+      - cryptography.hazmat.primitives.hashes.BLAKE2s
+    params:
+      name: { callee: 1 }
+    emit: { algorithm: $name, primitive: hash, function: digest }
+    confidence: 0.95
+
+  - id: py.cryptography.cipher
+    language: python
+    library: pyca/cryptography
+    message: Symmetric cipher
+    calls: [cryptography.hazmat.primitives.ciphers.Cipher]
+    params:
+      name: { pos: 0, kw: algorithm, map: { aes128: AES-128, aes256: AES-256, arc4: RC4, tripledes: 3DES } }
+      mode: { pos: 1, kw: mode, map: { cfb8: CFB } }
+    emit: { algorithm: $name, mode: $mode, function: encrypt }
+    confidence: 0.95
+
+  - id: py.cryptography.aead
+    language: python
+    library: pyca/cryptography
+    message: Authenticated encryption
+    calls:
+      - cryptography.hazmat.primitives.ciphers.aead.AESGCM
+      - cryptography.hazmat.primitives.ciphers.aead.AESCCM
+      - cryptography.hazmat.primitives.ciphers.aead.AESOCB3
+      - cryptography.hazmat.primitives.ciphers.aead.AESSIV
+      - cryptography.hazmat.primitives.ciphers.aead.ChaCha20Poly1305
+    params:
+      name: { callee: 1, map: { aesgcm: AES-GCM, aesccm: AES-CCM, aesocb3: AES, aessiv: AES, chacha20poly1305: ChaCha20-Poly1305 } }
+    emit: { algorithm: $name, function: encrypt }
+    confidence: 0.95
+
+  - id: py.cryptography.fernet
+    language: python
+    library: pyca/cryptography
+    message: Fernet (AES-128-CBC + HMAC-SHA256)
+    calls: [cryptography.fernet.Fernet, cryptography.fernet.MultiFernet]
+    emit: { algorithm: AES-128, mode: CBC, function: encrypt }
+    confidence: 0.95
+
+  - id: py.cryptography.kdf
+    language: python
+    library: pyca/cryptography
+    message: Key derivation function
+    calls:
+      - cryptography.hazmat.primitives.kdf.pbkdf2.PBKDF2HMAC
+      - cryptography.hazmat.primitives.kdf.hkdf.HKDF
+      - cryptography.hazmat.primitives.kdf.scrypt.Scrypt
+    params:
+      name: { callee: 1, map: { pbkdf2hmac: PBKDF2, hkdf: HKDF, scrypt: scrypt } }
+    emit: { algorithm: $name, function: keyderive }
+    confidence: 0.95

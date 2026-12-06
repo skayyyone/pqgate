@@ -1,0 +1,11 @@
+/pqgate
+/pqgate.exe
+/dist/
+*.sarif
+!testdata/**/*.sarif
+pqgate-cbom.json
+cbom.json
+/coverage.out
+.idea/
+.vscode/
+.DS_Store

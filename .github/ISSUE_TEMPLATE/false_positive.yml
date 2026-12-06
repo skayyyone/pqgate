@@ -1,0 +1,40 @@
+name: False positive or missed finding
+description: pqgate reported something it should not, or missed something it should report.
+labels: [accuracy]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [False positive (reported but should not be), False negative (missed), Wrong algorithm or severity]
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Source
+      options: [Python, JavaScript/TypeScript, "C#", Dependency lockfile, Certificate or key, Server config, TLS/SSH probe, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Minimal code or input
+      description: The smallest snippet that reproduces it, including imports. Remove secrets and key material.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual result
+      description: What should pqgate report, and what did it report (finding ID, rule ID, algorithm)?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: pqgate version
+      description: Output of `pqgate version`.
+    validations:
+      required: true

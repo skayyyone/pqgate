@@ -1,0 +1,105 @@
+# NSA Commercial National Security Algorithm Suite 2.0. Applies to National
+# Security Systems; from 2027-01-01 new NSS acquisitions must support it.
+# pqgate reports readiness evidence; it does not certify compliance.
+id: cnsa-2.0
+name: NSA CNSA 2.0
+description: >
+  Checks algorithms and parameter sets against CNSA 2.0: ML-KEM-1024,
+  ML-DSA-87, LMS/XMSS for firmware signing, AES-256, SHA-384/512.
+citation:
+  title: "NSA Cybersecurity Advisory: Announcing the Commercial National Security Algorithm Suite 2.0"
+  url: https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF
+rules:
+  - id: cnsa2.tls-legacy-protocol
+    title: Legacy TLS/SSL protocol enabled
+    when: { kind: [protocol], family: [TLS-Legacy] }
+    status: non-compliant
+    severity: high
+    message: "{{.Name}} is enabled; CNSA 2.0 systems must use TLS 1.3 for ML-KEM key establishment."
+    fix: disable-legacy-tls
+
+  - id: cnsa2.dependency
+    title: Crypto-bearing dependency
+    when: { kind: [library] }
+    status: info
+    severity: info
+    message: "Crypto-bearing dependency {{.Name}} is present."
+
+  - id: cnsa2.unresolved
+    title: Algorithm not statically resolvable
+    when: { family: [Unknown] }
+    status: unknown
+    severity: info
+    message: "Algorithm chosen at runtime ({{.Name}}); verify it against CNSA 2.0 manually."
+
+  - id: cnsa2.classically-broken
+    title: Algorithm not approved in CNSA 2.0 (broken)
+    when: { quantum: [classically-broken] }
+    status: non-compliant
+    severity: high
+    message: "{{.Name}} is not approved in CNSA 2.0 and is unsafe today."
+    fix: replace-broken-crypto
+
+  - id: cnsa2.quantum-vulnerable
+    title: Quantum-vulnerable algorithm not approved in CNSA 2.0
+    when: { quantum: [vulnerable] }
+    status: non-compliant
+    severity: high
+    deadline: "new NSS acquisitions must support CNSA 2.0 from 2027-01-01; exclusive use by 2030-2033 depending on system type"
+    message: "{{.Name}} is quantum-vulnerable and not approved in CNSA 2.0. Use ML-KEM-1024 for key establishment and ML-DSA-87 (or LMS/XMSS for firmware) for signatures."
+    fix: migrate-public-key
+
+  - id: cnsa2.mlkem-parameter
+    title: ML-KEM parameter set below CNSA 2.0
+    when: { family: [ML-KEM], param_set_not: ["1024"] }
+    status: non-compliant
+    severity: medium
+    message: "{{.Name}}: CNSA 2.0 approves only ML-KEM-1024."
+    fix: migrate-kem
+
+  - id: cnsa2.hybrid-parameter
+    title: Hybrid key exchange below CNSA 2.0 parameters
+    when: { hybrid: true, not_family: [SecP384r1MLKEM1024] }
+    status: non-compliant
+    severity: medium
+    message: "{{.Name}} uses an ML-KEM parameter set below ML-KEM-1024; CNSA 2.0 requires ML-KEM-1024 (for example SecP384r1MLKEM1024 in TLS)."
+    fix: migrate-kem
+
+  - id: cnsa2.mldsa-parameter
+    title: ML-DSA parameter set below CNSA 2.0
+    when: { family: [ML-DSA], param_set_not: ["87"] }
+    status: non-compliant
+    severity: medium
+    message: "{{.Name}}: CNSA 2.0 approves only ML-DSA-87."
+    fix: migrate-signature
+
+  - id: cnsa2.other-pq-signature
+    title: Post-quantum signature not in CNSA 2.0
+    when: { family: [SLH-DSA, FN-DSA] }
+    status: non-compliant
+    severity: medium
+    message: "{{.Name}} is not part of CNSA 2.0; use ML-DSA-87, or LMS/XMSS for software and firmware signing."
+    fix: migrate-signature
+
+  - id: cnsa2.aes-key-size
+    title: AES key size below CNSA 2.0
+    when: { family: [AES], key_size_below: 256 }
+    status: non-compliant
+    severity: medium
+    message: "{{.Name}}: CNSA 2.0 requires AES-256."
+    fix: aes-256
+
+  - id: cnsa2.hash
+    title: Hash function not in CNSA 2.0
+    when: { family: [SHA-224, SHA-256, SHA-512/256, SHA3-224, SHA3-256, SHA3-384, SHA3-512, BLAKE2b, BLAKE2s, RIPEMD-160] }
+    status: non-compliant
+    severity: low
+    message: "{{.Name}}: CNSA 2.0 approves SHA-384 and SHA-512."
+    fix: sha-384
+
+  - id: cnsa2.approved
+    title: Approved in CNSA 2.0
+    when: { family: [ML-KEM, ML-DSA, LMS, XMSS, SecP384r1MLKEM1024, AES, SHA-384, SHA-512] }
+    status: acceptable
+    severity: none
+    message: "{{.Name}} is approved in CNSA 2.0."

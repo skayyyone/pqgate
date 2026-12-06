@@ -1,0 +1,152 @@
+# PyCryptodome (Crypto.*) and PyCryptodomex (Cryptodome.*)
+rules:
+  - id: py.pycryptodome.rsa.generate
+    language: python
+    library: pycryptodome
+    message: RSA key pair generation
+    calls: [Crypto.PublicKey.RSA.generate, Cryptodome.PublicKey.RSA.generate]
+    params:
+      bits: { pos: 0, kw: bits }
+    emit: { algorithm: RSA, key_size: $bits, function: keygen }
+    confidence: 0.98
+
+  - id: py.pycryptodome.rsa.import
+    language: python
+    library: pycryptodome
+    message: RSA key import
+    calls:
+      - Crypto.PublicKey.RSA.import_key
+      - Crypto.PublicKey.RSA.importKey
+      - Crypto.PublicKey.RSA.construct
+      - Cryptodome.PublicKey.RSA.import_key
+      - Cryptodome.PublicKey.RSA.importKey
+      - Cryptodome.PublicKey.RSA.construct
+    emit: { algorithm: RSA, function: other }
+    confidence: 0.9
+
+  - id: py.pycryptodome.ecc.generate
+    language: python
+    library: pycryptodome
+    message: Elliptic-curve key pair generation
+    calls: [Crypto.PublicKey.ECC.generate, Cryptodome.PublicKey.ECC.generate]
+    params:
+      curve: { kw: curve }
+    require: [curve]
+    emit: { algorithm: EC, curve: $curve, function: keygen }
+    confidence: 0.98
+
+  - id: py.pycryptodome.dsa.generate
+    language: python
+    library: pycryptodome
+    message: DSA key pair generation
+    calls: [Crypto.PublicKey.DSA.generate, Cryptodome.PublicKey.DSA.generate]
+    params:
+      bits: { pos: 0, kw: bits }
+    emit: { algorithm: DSA, key_size: $bits, function: keygen }
+    confidence: 0.98
+
+  - id: py.pycryptodome.oaep
+    language: python
+    library: pycryptodome
+    message: RSA encryption with OAEP padding
+    calls: [Crypto.Cipher.PKCS1_OAEP.new, Cryptodome.Cipher.PKCS1_OAEP.new]
+    emit: { algorithm: RSA, primitive: pke, padding: oaep, function: encrypt }
+    confidence: 0.95
+
+  - id: py.pycryptodome.pkcs1v15.encrypt
+    language: python
+    library: pycryptodome
+    message: RSA encryption with PKCS#1 v1.5 padding
+    calls: [Crypto.Cipher.PKCS1_v1_5.new, Cryptodome.Cipher.PKCS1_v1_5.new]
+    emit: { algorithm: RSA, primitive: pke, padding: pkcs1v15, function: encrypt }
+    confidence: 0.95
+
+  - id: py.pycryptodome.pkcs1v15.sign
+    language: python
+    library: pycryptodome
+    message: RSA signature with PKCS#1 v1.5 padding
+    calls:
+      - Crypto.Signature.pkcs1_15.new
+      - Crypto.Signature.PKCS1_v1_5.new
+      - Cryptodome.Signature.pkcs1_15.new
+      - Cryptodome.Signature.PKCS1_v1_5.new
+    emit: { algorithm: RSA, primitive: signature, padding: pkcs1v15, function: sign }
+    confidence: 0.95
+
+  - id: py.pycryptodome.pss
+    language: python
+    library: pycryptodome
+    message: RSA signature with PSS padding
+    calls: [Crypto.Signature.pss.new, Crypto.Signature.PKCS1_PSS.new, Cryptodome.Signature.pss.new, Cryptodome.Signature.PKCS1_PSS.new]
+    emit: { algorithm: RSA, primitive: signature, padding: pss, function: sign }
+    confidence: 0.95
+
+  - id: py.pycryptodome.eddsa
+    language: python
+    library: pycryptodome
+    message: EdDSA signature
+    calls: [Crypto.Signature.eddsa.new, Cryptodome.Signature.eddsa.new]
+    emit: { algorithm: EdDSA, function: sign }
+    confidence: 0.95
+
+  - id: py.pycryptodome.cipher
+    language: python
+    library: pycryptodome
+    message: Symmetric cipher
+    calls:
+      - Crypto.Cipher.AES.new
+      - Crypto.Cipher.DES.new
+      - Crypto.Cipher.DES3.new
+      - Crypto.Cipher.ARC4.new
+      - Crypto.Cipher.ARC2.new
+      - Crypto.Cipher.Blowfish.new
+      - Crypto.Cipher.ChaCha20.new
+      - Crypto.Cipher.ChaCha20_Poly1305.new
+      - Cryptodome.Cipher.AES.new
+      - Cryptodome.Cipher.DES.new
+      - Cryptodome.Cipher.DES3.new
+      - Cryptodome.Cipher.ARC4.new
+      - Cryptodome.Cipher.ARC2.new
+      - Cryptodome.Cipher.Blowfish.new
+      - Cryptodome.Cipher.ChaCha20.new
+      - Cryptodome.Cipher.ChaCha20_Poly1305.new
+    params:
+      module: { callee: 2 }
+      mode:
+        pos: 1
+        kw: mode
+        map: { mode_ecb: ECB, mode_cbc: CBC, mode_ctr: CTR, mode_gcm: GCM, mode_cfb: CFB, mode_ofb: OFB, mode_ccm: CCM, mode_eax: EAX, mode_siv: SIV, mode_ocb: OCB, mode_openpgp: CFB, "1": ECB, "2": CBC, "3": CFB, "5": OFB, "6": CTR, "11": GCM }
+    emit: { algorithm: $module, mode: $mode, function: encrypt }
+    confidence: 0.95
+
+  - id: py.pycryptodome.hash
+    language: python
+    library: pycryptodome
+    message: Hash function
+    calls:
+      - Crypto.Hash.MD4.new
+      - Crypto.Hash.MD5.new
+      - Crypto.Hash.SHA.new
+      - Crypto.Hash.SHA1.new
+      - Crypto.Hash.SHA224.new
+      - Crypto.Hash.SHA256.new
+      - Crypto.Hash.SHA384.new
+      - Crypto.Hash.SHA512.new
+      - Crypto.Hash.SHA3_256.new
+      - Crypto.Hash.SHA3_512.new
+      - Crypto.Hash.RIPEMD160.new
+      - Cryptodome.Hash.MD4.new
+      - Cryptodome.Hash.MD5.new
+      - Cryptodome.Hash.SHA.new
+      - Cryptodome.Hash.SHA1.new
+      - Cryptodome.Hash.SHA224.new
+      - Cryptodome.Hash.SHA256.new
+      - Cryptodome.Hash.SHA384.new
+      - Cryptodome.Hash.SHA512.new
+      - Cryptodome.Hash.SHA3_256.new
+      - Cryptodome.Hash.SHA3_512.new
+      - Cryptodome.Hash.RIPEMD160.new
+    params:
+      module: { callee: 2 }
+    emit: { algorithm: $module, primitive: hash, function: digest }
+    confidence: 0.95

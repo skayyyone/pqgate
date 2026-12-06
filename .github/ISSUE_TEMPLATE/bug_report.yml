@@ -1,0 +1,31 @@
+name: Bug report
+description: Something crashed, errored or behaved incorrectly (not a detection accuracy issue).
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the command you ran and its output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: pqgate version
+      description: Output of `pqgate version`.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it runs
+      options: [CLI on Linux, CLI on macOS, CLI on Windows, GitHub Action, Other]
+    validations:
+      required: true

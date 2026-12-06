@@ -1,0 +1,111 @@
+# BouncyCastle for .NET (BouncyCastle.Cryptography / Portable.BouncyCastle)
+rules:
+  - id: cs.bc.keypairgen
+    language: csharp
+    library: BouncyCastle
+    message: Key pair generator (BouncyCastle)
+    calls:
+      - Org.BouncyCastle.Crypto.Generators.RsaKeyPairGenerator
+      - Org.BouncyCastle.Crypto.Generators.DsaKeyPairGenerator
+      - Org.BouncyCastle.Crypto.Generators.ECKeyPairGenerator
+      - Org.BouncyCastle.Crypto.Generators.DHKeyPairGenerator
+      - Org.BouncyCastle.Crypto.Generators.Ed25519KeyPairGenerator
+      - Org.BouncyCastle.Crypto.Generators.Ed448KeyPairGenerator
+      - Org.BouncyCastle.Crypto.Generators.X25519KeyPairGenerator
+      - Org.BouncyCastle.Crypto.Generators.X448KeyPairGenerator
+      - Org.BouncyCastle.Crypto.Generators.MLKemKeyPairGenerator
+      - Org.BouncyCastle.Crypto.Generators.MLDsaKeyPairGenerator
+      - Org.BouncyCastle.Crypto.Generators.SlhDsaKeyPairGenerator
+    params:
+      alg:
+        callee: 1
+        map: { rsakeypairgenerator: RSA, dsakeypairgenerator: DSA, eckeypairgenerator: EC, dhkeypairgenerator: DH, ed25519keypairgenerator: Ed25519, ed448keypairgenerator: Ed448, x25519keypairgenerator: X25519, x448keypairgenerator: X448, mlkemkeypairgenerator: ML-KEM, mldsakeypairgenerator: ML-DSA, slhdsakeypairgenerator: SLH-DSA }
+    emit: { algorithm: $alg, function: keygen }
+    confidence: 0.97
+
+  - id: cs.bc.rsa.params
+    language: csharp
+    library: BouncyCastle
+    message: RSA key generation parameters (BouncyCastle)
+    calls: [Org.BouncyCastle.Crypto.Parameters.RsaKeyGenerationParameters]
+    params:
+      bits: { pos: 2, kw: strength }
+    emit: { algorithm: RSA, key_size: $bits, function: keygen }
+    confidence: 0.97
+
+  - id: cs.bc.utilities
+    language: csharp
+    library: BouncyCastle
+    message: Algorithm chosen by name (BouncyCastle)
+    calls:
+      - Org.BouncyCastle.Security.GeneratorUtilities.GetKeyPairGenerator
+      - Org.BouncyCastle.Security.SignerUtilities.GetSigner
+      - Org.BouncyCastle.Security.DigestUtilities.GetDigest
+      - Org.BouncyCastle.Security.AgreementUtilities.GetBasicAgreement
+      - Org.BouncyCastle.Security.CipherUtilities.GetCipher
+    params:
+      alg: { pos: 0, kw: algorithm }
+    require: [alg]
+    emit: { algorithm: $alg, function: other }
+    confidence: 0.92
+
+  - id: cs.bc.engine
+    language: csharp
+    library: BouncyCastle
+    message: Cipher engine (BouncyCastle)
+    calls:
+      - Org.BouncyCastle.Crypto.Engines.RsaEngine
+      - Org.BouncyCastle.Crypto.Engines.AesEngine
+      - Org.BouncyCastle.Crypto.Engines.DesEngine
+      - Org.BouncyCastle.Crypto.Engines.DesEdeEngine
+      - Org.BouncyCastle.Crypto.Engines.RC4Engine
+      - Org.BouncyCastle.Crypto.Engines.BlowfishEngine
+    params:
+      alg: { callee: 1, map: { rsaengine: RSA, aesengine: AES, desengine: DES, desedeengine: 3DES, rc4engine: RC4, blowfishengine: Blowfish } }
+    emit: { algorithm: $alg, function: encrypt }
+    confidence: 0.95
+
+  - id: cs.bc.signer
+    language: csharp
+    library: BouncyCastle
+    message: Signer (BouncyCastle)
+    calls:
+      - Org.BouncyCastle.Crypto.Signers.RsaDigestSigner
+      - Org.BouncyCastle.Crypto.Signers.PssSigner
+      - Org.BouncyCastle.Crypto.Signers.ECDsaSigner
+      - Org.BouncyCastle.Crypto.Signers.DsaSigner
+      - Org.BouncyCastle.Crypto.Signers.Ed25519Signer
+      - Org.BouncyCastle.Crypto.Signers.MLDsaSigner
+    params:
+      alg: { callee: 1, map: { rsadigestsigner: RSA, psssigner: RSA-PSS, ecdsasigner: ECDSA, dsasigner: DSA, ed25519signer: Ed25519, mldsasigner: ML-DSA } }
+    emit: { algorithm: $alg, primitive: signature, function: sign }
+    confidence: 0.95
+
+  - id: cs.bc.digest
+    language: csharp
+    library: BouncyCastle
+    message: Hash function (BouncyCastle)
+    calls:
+      - Org.BouncyCastle.Crypto.Digests.MD5Digest
+      - Org.BouncyCastle.Crypto.Digests.Sha1Digest
+      - Org.BouncyCastle.Crypto.Digests.Sha256Digest
+      - Org.BouncyCastle.Crypto.Digests.Sha384Digest
+      - Org.BouncyCastle.Crypto.Digests.Sha512Digest
+    params:
+      alg: { callee: 1, map: { md5digest: MD5, sha1digest: SHA-1, sha256digest: SHA-256, sha384digest: SHA-384, sha512digest: SHA-512 } }
+    emit: { algorithm: $alg, primitive: hash, function: digest }
+    confidence: 0.95
+
+  - id: cs.bc.pqc.params
+    language: csharp
+    library: BouncyCastle
+    message: Post-quantum parameter set (BouncyCastle)
+    refs:
+      - Org.BouncyCastle.Crypto.Parameters.MLKemParameters.ml_kem_512
+      - Org.BouncyCastle.Crypto.Parameters.MLKemParameters.ml_kem_768
+      - Org.BouncyCastle.Crypto.Parameters.MLKemParameters.ml_kem_1024
+      - Org.BouncyCastle.Crypto.Parameters.MLDsaParameters.ml_dsa_44
+      - Org.BouncyCastle.Crypto.Parameters.MLDsaParameters.ml_dsa_65
+      - Org.BouncyCastle.Crypto.Parameters.MLDsaParameters.ml_dsa_87
+    emit: { algorithm: $ref, function: keygen }
+    confidence: 0.95
