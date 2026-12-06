@@ -1,4 +1,4 @@
-name: pqgate
+name: pqgate PQC scanner
 description: Find quantum-vulnerable cryptography, write a CycloneDX CBOM and SARIF, and fail pull requests only on new findings.
 author: skayyyone
 branding:
