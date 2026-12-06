@@ -172,6 +172,14 @@ func Build(r *model.Report) *Log {
 		if w == nil || f.Severity <= model.SeverityInfo || f.Evidence.Location.Path == "" || f.Evidence.Location.Endpoint != "" {
 			continue
 		}
+		// Code scanning alerts are for production code. Tests, examples and
+		// fixtures, and findings whose severity was lowered (PQ fallbacks,
+		// hybrid components), stay in the JSON report and CBOM: GitHub
+		// takes an alert's severity from its rule, so they would show as
+		// the rule's full severity.
+		if f.Evidence.Context != model.ContextProduction || f.Severity < w.Severity {
+			continue
+		}
 		idx, ok := ruleIdx[w.RuleID]
 		if !ok {
 			idx = len(rules)

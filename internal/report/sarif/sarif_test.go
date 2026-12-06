@@ -6,8 +6,10 @@ import (
 	"flag"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
+	"github.com/skayyyone/pqgate/internal/model"
 	"github.com/skayyyone/pqgate/internal/report/sarif"
 	"github.com/skayyyone/pqgate/internal/testutil"
 )
@@ -93,5 +95,28 @@ func TestSARIF(t *testing.T) {
 	}
 	if !bytes.Equal(bytes.ReplaceAll(want, []byte("\r\n"), []byte("\n")), buf.Bytes()) {
 		t.Error("SARIF output changed; review the diff and run go test ./internal/report/sarif -update")
+	}
+}
+
+func TestSARIFExcludesNonProduction(t *testing.T) {
+	rep := testutil.ProjectReport(t)
+	log := sarif.Build(rep)
+	for _, r := range log.Runs[0].Results {
+		uri := r.Locations[0].PhysicalLocation.ArtifactLocation.URI
+		if strings.HasPrefix(uri, "tests/") {
+			t.Errorf("test file in SARIF: %s", uri)
+		}
+	}
+	var lowered int
+	for _, f := range rep.Findings {
+		if w := f.Worst(); w != nil && f.Severity < w.Severity && f.Severity > model.SeverityInfo {
+			lowered++
+		}
+	}
+	if lowered == 0 {
+		t.Fatal("fixture should contain lowered findings (hybrid components or fallbacks)")
+	}
+	if len(log.Runs[0].Results) == 0 {
+		t.Fatal("no results")
 	}
 }

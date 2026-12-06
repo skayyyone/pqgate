@@ -284,78 +284,6 @@
           }
         },
         {
-          "ruleId": "nist8547.qv-key-establishment",
-          "ruleIndex": 2,
-          "level": "note",
-          "message": {
-            "text": "TLS key-exchange group secp384r1 enabled in configuration (fallback next to X25519MLKEM768) (ECDH-P-384). ECDH-P-384 key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "deploy/nginx.conf",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 4,
-                  "snippet": {
-                    "text": "ssl_ecdh_curve X25519MLKEM768:X25519:secp384r1;"
-                  }
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "pqgateFingerprint/v1": "2cad212d3853691c70ce29a60792796c"
-          },
-          "baselineState": "new",
-          "properties": {
-            "algorithm": "ECDH-P-384",
-            "confidence": 1,
-            "context": "production",
-            "detectionRule": "config.nginx.groups",
-            "pqgateId": "PQG-2CAD212D",
-            "quantumStatus": "vulnerable"
-          }
-        },
-        {
-          "ruleId": "nist8547.qv-key-establishment",
-          "ruleIndex": 2,
-          "level": "note",
-          "message": {
-            "text": "TLS key-exchange group X25519 enabled in configuration (fallback next to X25519MLKEM768) (X25519). X25519 key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "deploy/nginx.conf",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 4,
-                  "snippet": {
-                    "text": "ssl_ecdh_curve X25519MLKEM768:X25519:secp384r1;"
-                  }
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "pqgateFingerprint/v1": "26f4f63062e6b02018c022a004c47475"
-          },
-          "baselineState": "new",
-          "properties": {
-            "algorithm": "X25519",
-            "confidence": 1,
-            "context": "production",
-            "detectionRule": "config.nginx.groups",
-            "pqgateId": "PQG-26F4F630",
-            "quantumStatus": "vulnerable"
-          }
-        },
-        {
           "ruleId": "nist8547.qv-signature",
           "ruleIndex": 3,
           "level": "warning",
@@ -463,43 +391,6 @@
             "context": "production",
             "detectionRule": "cs.dotnet.ecdsa.create",
             "pqgateId": "PQG-884DE0F9",
-            "quantumStatus": "vulnerable"
-          }
-        },
-        {
-          "ruleId": "nist8547.qv-key-establishment",
-          "ruleIndex": 2,
-          "level": "note",
-          "message": {
-            "text": "ECDH key creation (combined with ML-KEM-768 in a hybrid key exchange) (ECDH-P-256). ECDH-P-256 key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "src/Crypto.cs",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 18,
-                  "startColumn": 23,
-                  "snippet": {
-                    "text": "using var d = ECDiffieHellman.Create(ECCurve.NamedCurves.nistP256); // note: ECDH-P-256"
-                  }
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "pqgateFingerprint/v1": "b535d05a8d620260ea5c0a9543a7bce2"
-          },
-          "baselineState": "new",
-          "properties": {
-            "algorithm": "ECDH-P-256",
-            "confidence": 0.97,
-            "context": "production",
-            "detectionRule": "cs.dotnet.ecdh.create",
-            "pqgateId": "PQG-B535D05A",
             "quantumStatus": "vulnerable"
           }
         },
@@ -1207,43 +1098,6 @@
           }
         },
         {
-          "ruleId": "nist8547.qv-key-establishment",
-          "ruleIndex": 2,
-          "level": "note",
-          "message": {
-            "text": "Finite-field Diffie-Hellman parameter generation (combined with ML-KEM-768 in a hybrid key exchange) (DH-2048). DH-2048 key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "src/crypto_utils.py",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "startColumn": 9,
-                  "snippet": {
-                    "text": "g = dh.generate_parameters(generator=2, key_size=2048)  # note: DH-2048"
-                  }
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "pqgateFingerprint/v1": "5a394b820c0461cd54ba70ba46460ee4"
-          },
-          "baselineState": "new",
-          "properties": {
-            "algorithm": "DH-2048",
-            "confidence": 0.98,
-            "context": "production",
-            "detectionRule": "py.cryptography.dh.generate",
-            "pqgateId": "PQG-5A394B82",
-            "quantumStatus": "vulnerable"
-          }
-        },
-        {
           "ruleId": "nist8547.qv-signature",
           "ruleIndex": 3,
           "level": "warning",
@@ -1281,43 +1135,6 @@
           }
         },
         {
-          "ruleId": "nist8547.qv-key-establishment",
-          "ruleIndex": 2,
-          "level": "note",
-          "message": {
-            "text": "X25519 key generation (combined with ML-KEM-768 in a hybrid key exchange) (X25519). X25519 key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "src/crypto_utils.py",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 21,
-                  "startColumn": 9,
-                  "snippet": {
-                    "text": "i = x25519.X25519PrivateKey.generate()  # note: X25519"
-                  }
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "pqgateFingerprint/v1": "289929273c8241e0d5a43e0c89776910"
-          },
-          "baselineState": "new",
-          "properties": {
-            "algorithm": "X25519",
-            "confidence": 0.98,
-            "context": "production",
-            "detectionRule": "py.cryptography.x25519",
-            "pqgateId": "PQG-28992927",
-            "quantumStatus": "vulnerable"
-          }
-        },
-        {
           "ruleId": "nist8547.qv-signature",
           "ruleIndex": 3,
           "level": "warning",
@@ -1351,43 +1168,6 @@
             "context": "production",
             "detectionRule": "py.cryptography.ed448",
             "pqgateId": "PQG-93F72DFE",
-            "quantumStatus": "vulnerable"
-          }
-        },
-        {
-          "ruleId": "nist8547.qv-key-establishment",
-          "ruleIndex": 2,
-          "level": "note",
-          "message": {
-            "text": "X448 key generation (combined with ML-KEM-768 in a hybrid key exchange) (X448). X448 key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "src/crypto_utils.py",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 23,
-                  "startColumn": 9,
-                  "snippet": {
-                    "text": "k = x448.X448PrivateKey.generate()  # note: X448"
-                  }
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "pqgateFingerprint/v1": "bf6fb80296f502084ed34fc046480b12"
-          },
-          "baselineState": "new",
-          "properties": {
-            "algorithm": "X448",
-            "confidence": 0.98,
-            "context": "production",
-            "detectionRule": "py.cryptography.x448",
-            "pqgateId": "PQG-BF6FB802",
             "quantumStatus": "vulnerable"
           }
         },
@@ -1725,43 +1505,6 @@
           }
         },
         {
-          "ruleId": "nist8547.collision-broken-hash",
-          "ruleIndex": 4,
-          "level": "warning",
-          "message": {
-            "text": "Hash function (MD5). MD5 is collision-broken. Do not use it for signatures, certificates or integrity checks; use SHA-256 or stronger (SHA-384 for CNSA 2.0)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "tests/test_digest.py",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 4,
-                  "startColumn": 12,
-                  "snippet": {
-                    "text": "assert hashlib.md5(b\"x\").hexdigest()"
-                  }
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "pqgateFingerprint/v1": "55600cace0f8da387bf79c014c39d2f4"
-          },
-          "baselineState": "new",
-          "properties": {
-            "algorithm": "MD5",
-            "confidence": 0.97,
-            "context": "test",
-            "detectionRule": "py.hashlib.named",
-            "pqgateId": "PQG-55600CAC",
-            "quantumStatus": "classically-broken"
-          }
-        },
-        {
           "ruleId": "nist8547.qv-signature",
           "ruleIndex": 3,
           "level": "warning",
@@ -1944,80 +1687,6 @@
             "detectionRule": "js.node.keypair",
             "pqgateId": "PQG-0F0B53C6",
             "quantumStatus": "classically-broken"
-          }
-        },
-        {
-          "ruleId": "nist8547.qv-key-establishment",
-          "ruleIndex": 2,
-          "level": "note",
-          "message": {
-            "text": "ECDH key agreement (combined with ML-KEM-768 in a hybrid key exchange) (ECDH-P-384). ECDH-P-384 key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "web/server.ts",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 15,
-                  "startColumn": 13,
-                  "snippet": {
-                    "text": "const g = crypto.createECDH(\"secp384r1\"); // note: ECDH-P-384"
-                  }
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "pqgateFingerprint/v1": "3b8f44ffa77e3aa8c12811c9410905bc"
-          },
-          "baselineState": "new",
-          "properties": {
-            "algorithm": "ECDH-P-384",
-            "confidence": 0.98,
-            "context": "production",
-            "detectionRule": "js.node.ecdh",
-            "pqgateId": "PQG-3B8F44FF",
-            "quantumStatus": "vulnerable"
-          }
-        },
-        {
-          "ruleId": "nist8547.qv-key-establishment",
-          "ruleIndex": 2,
-          "level": "note",
-          "message": {
-            "text": "Finite-field Diffie-Hellman (named MODP group) (combined with ML-KEM-768 in a hybrid key exchange) (DH-2048). DH-2048 key establishment is quantum-vulnerable (harvest-now-decrypt-later risk): deprecated after 2030 and disallowed after 2035. Migrate to ML-KEM (FIPS 203), ideally as a hybrid such as X25519MLKEM768."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "web/server.ts",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 16,
-                  "startColumn": 13,
-                  "snippet": {
-                    "text": "const h = crypto.getDiffieHellman(\"modp14\"); // note: DH-2048"
-                  }
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "pqgateFingerprint/v1": "5fc87fb272a86af799b0576a66fab380"
-          },
-          "baselineState": "new",
-          "properties": {
-            "algorithm": "DH-2048",
-            "confidence": 0.98,
-            "context": "production",
-            "detectionRule": "js.node.dh.group",
-            "pqgateId": "PQG-5FC87FB2",
-            "quantumStatus": "vulnerable"
           }
         },
         {
