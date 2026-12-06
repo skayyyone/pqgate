@@ -7,6 +7,8 @@
 
 **Find quantum-vulnerable cryptography in your code, and stop new uses from landing in CI.**
 
+![pqgate scanning a repo, then failing a branch that adds ECDH key exchange](docs/demo.gif)
+
 pqgate is a single binary that inventories the cryptography in a repository and on live endpoints, writes a
 [CycloneDX](https://cyclonedx.org/capabilities/cbom/) cryptographic bill of materials (CBOM) and SARIF, judges every finding against
 [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final) or [CNSA 2.0](https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF), and fails a pull request only
