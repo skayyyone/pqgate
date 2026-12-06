@@ -3,6 +3,7 @@ version: 2
 
 project_name: pqgate
 
+
 before:
   hooks:
     - go mod tidy -diff
@@ -38,6 +39,11 @@ archives:
       - README.md
       - CHANGELOG.md
 
+snapshot:
+  # A version that PEP 440 (PyPI) and SemVer (npm) both accept, so CI can
+  # build and install the packages from a snapshot.
+  version_template: "{{ incpatch .Version }}-dev.0"
+
 checksum:
   name_template: checksums.txt
   algorithm: sha256
@@ -55,6 +61,77 @@ signs:
     signature: "${artifact}.sigstore.json"
     args: ["sign-blob", "--bundle=${signature}", "${artifact}", "--yes"]
     artifacts: checksum
+
+# Package managers. Each publisher below needs the PACKAGES_GITHUB_TOKEN
+# secret (a fine-grained token with Contents: write on homebrew-tap,
+# scoop-bucket and the winget-pkgs fork). Without it they are skipped and
+# the release still succeeds. See docs/packaging.md.
+homebrew_casks:
+  - name: pqgate
+    homepage: https://github.com/skayyyone/pqgate
+    description: "Post-quantum crypto inventory and CI gate with CycloneDX 1.6 CBOM output"
+    license: Apache-2.0
+    binaries: [pqgate]
+    directory: Casks
+    skip_upload: '{{ if index .Env "PACKAGES_GITHUB_TOKEN" }}auto{{ else }}true{{ end }}'
+    commit_author:
+      name: pqgate-release-bot
+      email: 153488067+skayyyone@users.noreply.github.com
+    commit_msg_template: "pqgate {{ .Tag }}"
+    repository:
+      owner: skayyyone
+      name: homebrew-tap
+      token: '{{ index .Env "PACKAGES_GITHUB_TOKEN" }}'
+    hooks:
+      post:
+        # The binaries are not Apple-notarized; clear the quarantine flag so
+        # Gatekeeper does not block the first run.
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/pqgate"]
+          end
+
+scoops:
+  - name: pqgate
+    homepage: https://github.com/skayyyone/pqgate
+    description: "Post-quantum crypto inventory and CI gate with CycloneDX 1.6 CBOM output"
+    license: Apache-2.0
+    skip_upload: '{{ if index .Env "PACKAGES_GITHUB_TOKEN" }}auto{{ else }}true{{ end }}'
+    commit_author:
+      name: pqgate-release-bot
+      email: 153488067+skayyyone@users.noreply.github.com
+    commit_msg_template: "pqgate {{ .Tag }}"
+    repository:
+      owner: skayyyone
+      name: scoop-bucket
+      token: '{{ index .Env "PACKAGES_GITHUB_TOKEN" }}'
+
+winget:
+  - name: pqgate
+    homepage: https://github.com/skayyyone/pqgate
+    description: "Post-quantum crypto inventory and CI gate with CycloneDX 1.6 CBOM output"
+    license: Apache-2.0
+    publisher: skayyyone
+    publisher_url: https://github.com/skayyyone
+    publisher_support_url: https://github.com/skayyyone/pqgate/issues
+    package_identifier: skayyyone.pqgate
+    short_description: Post-quantum crypto inventory and CI gate with CycloneDX CBOM output.
+    license_url: https://github.com/skayyyone/pqgate/blob/main/LICENSE
+    copyright: Copyright 2026 The pqgate Authors
+    release_notes_url: https://github.com/skayyyone/pqgate/releases/tag/{{ .Tag }}
+    tags: [security, cryptography, post-quantum, pqc, cbom, cyclonedx, cli]
+    skip_upload: '{{ if index .Env "PACKAGES_GITHUB_TOKEN" }}auto{{ else }}true{{ end }}'
+    commit_author:
+      name: pqgate-release-bot
+      email: 153488067+skayyyone@users.noreply.github.com
+    commit_msg_template: "New version: skayyyone.pqgate {{ .Version }}"
+    repository:
+      # A fork of microsoft/winget-pkgs. GoReleaser pushes the manifests to a
+      # branch there; open the pull request to microsoft/winget-pkgs by hand.
+      owner: skayyyone
+      name: winget-pkgs
+      branch: "pqgate-{{ .Version }}"
+      token: '{{ index .Env "PACKAGES_GITHUB_TOKEN" }}'
 
 changelog:
   use: github

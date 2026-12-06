@@ -49,7 +49,23 @@ constants and keyword arguments: `rsa.generate_private_key(65537, KEY_BITS)` is 
 
 ## Install
 
-Download a binary from [Releases](https://github.com/skayyyone/pqgate/releases) and verify it:
+pqgate is a single binary with no runtime dependencies. Pick whichever you already use:
+
+```sh
+brew install skayyyone/tap/pqgate          # macOS and Linux (Homebrew)
+pipx install pqgate                        # any OS with Python (or: uv tool install pqgate)
+npx pqgate scan .                          # any OS with Node.js, no install (or: npm install -g pqgate)
+```
+
+On Windows with [Scoop](https://scoop.sh):
+
+```powershell
+scoop bucket add skayyyone https://github.com/skayyyone/scoop-bucket
+scoop install pqgate
+```
+
+Every channel ships the same binaries as [Releases](https://github.com/skayyyone/pqgate/releases), where you
+can also download an archive directly and verify it:
 
 ```sh
 sha256sum --check --ignore-missing checksums.txt

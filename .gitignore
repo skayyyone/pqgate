@@ -9,3 +9,7 @@ cbom.json
 .idea/
 .vscode/
 .DS_Store
+__pycache__/
+/wheels/
+/npm/
+/npm-packages.tgz

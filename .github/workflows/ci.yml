@@ -97,3 +97,46 @@ jobs:
         with:
           name: self-scan-cbom
           path: cbom.json
+
+  packaging:
+    # Builds a snapshot release and installs it the way users do: the
+    # Homebrew/Scoop/winget manifests, the PyPI wheel and the npm packages.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+        with:
+          distribution: goreleaser
+          version: "~> v2"
+          args: check
+      - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+        with:
+          distribution: goreleaser
+          version: "~> v2"
+          args: release --snapshot --clean --skip=before,sign,sbom
+      - name: Build wheels and npm packages
+        run: |
+          python3 scripts/packaging/build_wheels.py --dist dist --out wheels
+          python3 scripts/packaging/build_npm.py --dist dist --out npm
+      - name: Install the wheel
+        run: |
+          pipx install wheels/*manylinux*x86_64*.whl
+          pqgate version
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install wheels/*manylinux*x86_64*.whl
+          /tmp/venv/bin/python -m pqgate version
+      - name: Install the npm package
+        run: |
+          mkdir -p /tmp/tgz /tmp/npm-test
+          (cd npm/pqgate-linux-x64 && npm pack --pack-destination /tmp/tgz)
+          (cd npm/pqgate && npm pack --pack-destination /tmp/tgz)
+          cd /tmp/npm-test
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund /tmp/tgz/*.tgz
+          npx pqgate version
